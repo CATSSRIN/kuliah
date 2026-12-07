@@ -47,11 +47,11 @@
             <div class="section-title">📂 Kontrol Layer</div>
             <div class="layer-toggles">
                 <label class="layer-toggle">
-                    <input type="checkbox" checked onchange="toggleKecamatanLayer(this)" />
+                    <input type="checkbox" id="toggleKecamatan" checked onchange="toggleKecamatanLayer(this)" />
                     <span>🏘️ Kepadatan Penduduk (Choropleth)</span>
                 </label>
                 <label class="layer-toggle">
-                    <input type="checkbox" checked onchange="toggleBusStopLayer(this)" />
+                    <input type="checkbox" id="toggleBusStop" checked onchange="toggleBusStopLayer(this)" />
                     <span>🚌 Lokasi Bus Stop</span>
                 </label>
             </div>
@@ -83,14 +83,17 @@
 
             <!-- Data Table -->
             <div class="section-title">📊 Tabel Perbandingan</div>
+            <div class="search-container">
+                <input type="text" id="searchKecamatan" class="search-input" placeholder="🔍 Cari kecamatan..." oninput="handleTableSearch(this.value)" />
+            </div>
             <div class="data-table-container">
                 <table class="data-table">
                     <thead>
                         <tr>
-                            <th>Kecamatan</th>
-                            <th>Penduduk</th>
-                            <th>Bus Stop</th>
-                            <th>Rasio</th>
+                            <th onclick="handleSort('nama')" title="Klik untuk mengurutkan">Kecamatan <span id="sort-nama" class="sort-icon"></span></th>
+                            <th onclick="handleSort('penduduk')" class="text-right" title="Klik untuk mengurutkan">Penduduk <span id="sort-penduduk" class="sort-icon">▼</span></th>
+                            <th onclick="handleSort('busStopCount')" class="text-right" title="Klik untuk mengurutkan">Bus Stop <span id="sort-busStopCount" class="sort-icon"></span></th>
+                            <th onclick="handleSort('rasio')" class="text-right" title="Klik untuk mengurutkan">Rasio <span id="sort-rasio" class="sort-icon"></span></th>
                         </tr>
                     </thead>
                     <tbody id="dataTableBody">

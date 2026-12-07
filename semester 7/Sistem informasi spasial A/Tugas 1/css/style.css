@@ -117,7 +117,7 @@ body {
 .legend-gradient {
     height: 16px;
     border-radius: 4px;
-    background: linear-gradient(to right, #ffffcc, #ffeda0, #feb24c, #fd8d3c, #fc4e2a, #e31a1c, #b10026);
+    background: linear-gradient(to right, #ffffcc, #ffeda0, #fed976, #feb24c, #fd8d3c, #fc4e2a, #e31a1c, #b10026);
     margin-bottom: 6px;
 }
 
@@ -144,6 +144,25 @@ body {
 }
 
 /* ===== TABLE ===== */
+.search-container {
+    margin-bottom: 8px;
+}
+
+.search-input {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    font-size: 0.8em;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.search-input:focus {
+    border-color: #1a73e8;
+    box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.2);
+}
+
 .data-table-container {
     max-height: 300px;
     overflow-y: auto;
@@ -176,6 +195,12 @@ body {
 
 .data-table th:hover {
     background: #1557b0;
+}
+
+.data-table th .sort-icon {
+    font-size: 0.75em;
+    margin-left: 3px;
+    display: inline-block;
 }
 
 .data-table td {
@@ -241,7 +266,7 @@ body {
 .info-box {
     position: absolute;
     top: 10px;
-    right: 10px;
+    right: 60px;
     z-index: 1000;
     background: white;
     padding: 14px 18px;

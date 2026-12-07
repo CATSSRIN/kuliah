@@ -33,6 +33,11 @@ let pendudukData = [];
 let busStopData = [];
 let kecamatanGeoJSON = null;
 
+// State untuk tabel & interaktivitas
+let currentSortColumn = 'penduduk';
+let currentSortDirection = 'desc';
+let currentSearchQuery = '';
+
 // ==================== INISIALISASI ====================
 document.addEventListener('DOMContentLoaded', function () {
     initMap();
@@ -62,6 +67,10 @@ function initMap() {
 
     // Scale control
     L.control.scale({ position: 'bottomright', imperial: false }).addTo(map);
+
+    // Custom pane untuk marker bus stop agar selalu berada di atas poligon choropleth
+    map.createPane('busStopPane');
+    map.getPane('busStopPane').style.zIndex = 650;
 }
 
 /**
@@ -86,12 +95,12 @@ async function loadAllData() {
                 const kecamatanResult = await kecamatanResponse.json();
                 processKecamatanData(kecamatanResult);
             } else {
-                console.warn('Gagal memuat batas polygon kecamatan, beralih ke fallback');
-                useFallbackKecamatan();
+                console.warn('Gagal memuat batas polygon kecamatan dari proxy, batas poligon dinonaktifkan.');
+                kecamatanGeoJSON = null;
             }
         } catch (errKec) {
-            console.warn('Batas kecamatan error, beralih ke fallback:', errKec);
-            useFallbackKecamatan();
+            console.warn('Batas kecamatan error:', errKec);
+            kecamatanGeoJSON = null;
         }
 
         updateLoading('Memuat lokasi bus stop dari OpenStreetMap...');
@@ -107,7 +116,7 @@ async function loadAllData() {
 
         if (kecamatanGeoJSON && kecamatanGeoJSON.features && kecamatanGeoJSON.features.length > 0) {
             renderChoropleth();
-        } else if (!kecamatanLayer) {
+        } else {
             useFallbackKecamatan();
         }
 
@@ -343,22 +352,17 @@ function renderChoropleth() {
                     click: function (e) {
                         showInfoBox(name, kec);
                         map.fitBounds(e.target.getBounds(), { padding: [40, 40] });
-                        
-                        // Highlight baris di tabel sidebar
-                        document.querySelectorAll('.data-table tbody tr').forEach(tr => {
-                            tr.classList.remove('active');
-                            if (tr.querySelector('td') && tr.querySelector('td').textContent.trim() === name) {
-                                tr.classList.add('active');
-                                tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                            }
-                        });
+                        highlightTableRow(name);
                     }
                 });
             }
         }
     });
 
-    kecamatanLayer.addTo(map);
+    const toggle = document.getElementById('toggleKecamatan');
+    if (!toggle || toggle.checked) {
+        kecamatanLayer.addTo(map);
+    }
 }
 
 /**
@@ -373,6 +377,7 @@ function renderBusStops() {
 
     busStopData.forEach(stop => {
         const marker = L.circleMarker([stop.lat, stop.lon], {
+            pane: 'busStopPane', // Marker selalu berada di atas poligon
             radius: 5,
             fillColor: '#1a73e8',
             color: '#ffffff',
@@ -395,7 +400,10 @@ function renderBusStops() {
         busStopLayer.addLayer(marker);
     });
 
-    busStopLayer.addTo(map);
+    const toggle = document.getElementById('toggleBusStop');
+    if (!toggle || toggle.checked) {
+        busStopLayer.addTo(map);
+    }
 }
 
 // ==================== UI UPDATES ====================
@@ -427,20 +435,56 @@ function updateStatistics() {
 }
 
 /**
- * Bangun tabel data perbandingan
+ * Bangun tabel data perbandingan dengan fitur sort dan search
  */
 function buildDataTable() {
     const tbody = document.getElementById('dataTableBody');
     if (!tbody) return;
 
-    // Sort by population descending
-    const sorted = [...pendudukData].sort((a, b) => b.penduduk - a.penduduk);
+    // Filter berdasarkan query pencarian
+    let list = [...pendudukData];
+    if (currentSearchQuery.trim()) {
+        const q = normalizeKecName(currentSearchQuery);
+        list = list.filter(k => normalizeKecName(k.nama).includes(q));
+    }
 
-    tbody.innerHTML = sorted.map(kec => {
+    // Sort berdasarkan kolom dan arah yang dipilih
+    list.sort((a, b) => {
+        let valA, valB;
+        if (currentSortColumn === 'nama') {
+            valA = a.nama.toLowerCase();
+            valB = b.nama.toLowerCase();
+            return currentSortDirection === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        } else if (currentSortColumn === 'penduduk') {
+            valA = a.penduduk;
+            valB = b.penduduk;
+        } else if (currentSortColumn === 'busStopCount') {
+            valA = a.busStopCount || 0;
+            valB = b.busStopCount || 0;
+        } else if (currentSortColumn === 'rasio') {
+            // Urutkan rasio: jika 0 bus stop, anggap nilai tak hingga
+            valA = a.busStopCount > 0 ? Math.round(a.penduduk / a.busStopCount) : 9999999;
+            valB = b.busStopCount > 0 ? Math.round(b.penduduk / b.busStopCount) : 9999999;
+        }
+
+        return currentSortDirection === 'asc' ? valA - valB : valB - valA;
+    });
+
+    if (list.length === 0) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="4" style="text-align:center; color:#80868b; padding:16px;">
+                    Tidak ditemukan kecamatan "${currentSearchQuery}"
+                </td>
+            </tr>
+        `;
+        return;
+    }
+
+    tbody.innerHTML = list.map(kec => {
         const ratio = kec.busStopCount > 0 ? Math.round(kec.penduduk / kec.busStopCount) : -1;
         const ratioText = ratio > 0 ? formatNumber(ratio) : 'N/A';
         const ratioClass = ratio <= 0 ? 'bad' : (ratio < 20000 ? 'good' : (ratio < 50000 ? 'medium' : 'bad'));
-        const density = Math.round(kec.penduduk / kec.luas);
 
         return `
             <tr onclick="focusKecamatan('${kec.nama}')" title="Klik untuk zoom ke ${kec.nama}">
@@ -451,6 +495,55 @@ function buildDataTable() {
             </tr>
         `;
     }).join('');
+}
+
+/**
+ * Handle pengurutan kolom tabel
+ */
+function handleSort(column) {
+    if (currentSortColumn === column) {
+        currentSortDirection = currentSortDirection === 'asc' ? 'desc' : 'asc';
+    } else {
+        currentSortColumn = column;
+        // Default direction: string asc, angka desc
+        currentSortDirection = column === 'nama' ? 'asc' : 'desc';
+    }
+
+    // Update indikator panah pada header
+    ['nama', 'penduduk', 'busStopCount', 'rasio'].forEach(col => {
+        const el = document.getElementById(`sort-${col}`);
+        if (el) {
+            if (col === currentSortColumn) {
+                el.textContent = currentSortDirection === 'asc' ? '▲' : '▼';
+            } else {
+                el.textContent = '';
+            }
+        }
+    });
+
+    buildDataTable();
+}
+
+/**
+ * Handle pencarian kecamatan di tabel
+ */
+function handleTableSearch(query) {
+    currentSearchQuery = query;
+    buildDataTable();
+}
+
+/**
+ * Sorot baris kecamatan di tabel
+ */
+function highlightTableRow(name) {
+    document.querySelectorAll('.data-table tbody tr').forEach(tr => {
+        tr.classList.remove('active');
+        const firstCol = tr.querySelector('td');
+        if (firstCol && firstCol.textContent.trim() === name) {
+            tr.classList.add('active');
+            tr.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
 }
 
 /**
@@ -507,12 +600,7 @@ function focusKecamatan(nama) {
     }
 
     // Highlight row di tabel
-    document.querySelectorAll('.data-table tbody tr').forEach(tr => {
-        tr.classList.remove('active');
-        if (tr.querySelector('td') && tr.querySelector('td').textContent === nama) {
-            tr.classList.add('active');
-        }
-    });
+    highlightTableRow(nama);
 }
 
 // ==================== LAYER TOGGLES ====================

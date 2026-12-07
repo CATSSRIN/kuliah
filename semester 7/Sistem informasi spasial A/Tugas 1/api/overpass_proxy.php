@@ -18,7 +18,7 @@ $OVERPASS_MIRRORS = [
     'https://overpass.kumi.systems/api/interpreter'
 ];
 $CACHE_DIR = __DIR__ . '/../cache/';
-$CACHE_TTL = 86400; // Cache berlaku 24 jam (dalam detik)
+$CACHE_TTL = 86400 * 30; // Cache berlaku 30 hari (dalam detik)
 
 // Pastikan direktori cache ada
 if (!is_dir($CACHE_DIR)) {
@@ -27,6 +27,7 @@ if (!is_dir($CACHE_DIR)) {
 
 // Ambil parameter query
 $type = isset($_GET['type']) ? $_GET['type'] : '';
+$forceRefresh = isset($_GET['refresh']) || isset($_GET['force']);
 
 if (empty($type)) {
     http_response_code(400);
@@ -72,8 +73,9 @@ switch ($type) {
 
 // Cek cache
 $cacheFile = $CACHE_DIR . $type . '_cache.json';
-if (file_exists($cacheFile) && (time() - filemtime($cacheFile)) < $CACHE_TTL) {
-    // Gunakan data dari cache
+if (!$forceRefresh && file_exists($cacheFile) && (time() - filemtime($cacheFile)) < $CACHE_TTL) {
+    // Gunakan data dari cache yang masih segar
+    header('X-Cache-Status: HIT');
     $cachedData = file_get_contents($cacheFile);
     echo $cachedData;
     exit;
@@ -84,6 +86,7 @@ $postData = 'data=' . urlencode($query);
 $response = false;
 $httpCode = 0;
 $curlError = '';
+$validData = false;
 
 foreach ($OVERPASS_MIRRORS as $mirrorUrl) {
     $ch = curl_init();
@@ -92,7 +95,8 @@ foreach ($OVERPASS_MIRRORS as $mirrorUrl) {
         CURLOPT_POST => true,
         CURLOPT_POSTFIELDS => $postData,
         CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_TIMEOUT => 45,
+        CURLOPT_CONNECTTIMEOUT => 5,
+        CURLOPT_TIMEOUT => 15,
         CURLOPT_FOLLOWLOCATION => true,
         CURLOPT_SSL_VERIFYPEER => false,
         CURLOPT_SSL_VERIFYHOST => false,
@@ -106,21 +110,34 @@ foreach ($OVERPASS_MIRRORS as $mirrorUrl) {
     curl_close($ch);
 
     if ($response !== false && $httpCode === 200 && strlen($response) > 200) {
-        break; // Berhasil mendapatkan data yang valid
+        // Validasi bahwa respon adalah JSON valid dan berisi array elements
+        $decoded = json_decode($response, true);
+        if (is_array($decoded) && isset($decoded['elements'])) {
+            $validData = true;
+            break; // Berhasil mendapatkan data yang valid
+        }
     }
 }
 
-if ($response === false || $httpCode !== 200) {
+// Jika request live gagal, gunakan cache lama jika tersedia (stale-while-error)
+if (!$validData) {
+    if (file_exists($cacheFile) && filesize($cacheFile) > 0) {
+        header('X-Cache-Status: STALE-FALLBACK');
+        echo file_get_contents($cacheFile);
+        exit;
+    }
+
     http_response_code(502);
     echo json_encode([
-        'error' => 'Gagal mengambil data dari Overpass API mirror',
+        'error' => 'Gagal mengambil data dari Overpass API mirror dan tidak ada cache lokal tersedia',
         'http_code' => $httpCode,
         'curl_error' => $curlError
     ]);
     exit;
 }
 
-// Simpan ke cache
+// Simpan data baru yang valid ke cache
 file_put_contents($cacheFile, $response);
+header('X-Cache-Status: MISS-SAVED');
 
 echo $response;

@@ -253,9 +253,7 @@ CREATE TABLE IF NOT EXISTS data_penduduk (
     id_kecamatan INT NOT NULL,
     tahun YEAR NOT NULL COMMENT 'Tahun data sensus / proyeksi',
     jumlah_jiwa INT NOT NULL COMMENT 'Total populasi jiwa',
-    kepadatan_jiwa_km2 DECIMAL(10, 2) GENERATED ALWAYS AS (jumlah_jiwa / NULLIF(
-        (SELECT luas_wilayah_km2 FROM wilayah_kecamatan WHERE wilayah_kecamatan.id_kecamatan = data_penduduk.id_kecamatan), 0)
-    ) VIRTUAL COMMENT 'Kepadatan penduduk per km²',
+    kepadatan_jiwa_km2 DECIMAL(10, 2) NULL COMMENT 'Kepadatan penduduk per km² (dihitung via View atau input aplikasi)',
     sumber_data VARCHAR(150) DEFAULT 'BPS Kota Surabaya',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (id_kecamatan) REFERENCES wilayah_kecamatan(id_kecamatan) ON DELETE CASCADE,
