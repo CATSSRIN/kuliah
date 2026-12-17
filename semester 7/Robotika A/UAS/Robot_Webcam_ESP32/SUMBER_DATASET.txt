@@ -1,0 +1,33 @@
+SUMBER DATASET TRAINING & UJI (5 KELAS ASLI)
+==========================================
+
+1. Kelas `mouse` (perintah '1' / MAJU)
+   - Sumber   : Hugging Face - Electronic Gadgets Image Dataset (folder `wireless_mouse`)
+   - URL      : https://huggingface.co/datasets/habibCSEBRUR/electronic-gadgets-image-dataset
+   - Jumlah   : 140 gambar latih, 40 gambar uji
+
+2. Kelas `kacamata` (perintah '2' / KIRI)
+   - Sumber   : GitHub - yidarvin/glasses (`original_images/glasses-training` & `glasses-testing`)
+   - URL      : https://github.com/yidarvin/glasses
+   - Jumlah   : 67 gambar latih, 52 gambar uji
+
+3. Kelas `sepatu` (perintah '3' / KANAN)
+   - Sumber   : GitHub - antbartash/shoes_classification (subset acak seed=42)
+   - URL      : https://github.com/antbartash/shoes_classification
+   - Jumlah   : 140 gambar latih, 40 gambar uji
+
+4. Kelas `hp` (perintah '4' / MUNDUR)
+   - Sumber   : Hugging Face - Electronic Gadgets Image Dataset (folder `smartphone`)
+   - URL      : https://huggingface.co/datasets/habibCSEBRUR/electronic-gadgets-image-dataset
+   - Jumlah   : 140 gambar latih, 40 gambar uji
+
+5. Kelas `kosong` (perintah '0' / BERHENTI)
+   - Sumber 1 : GitHub - yidarvin/glasses (`original_images/non-glasses-training` & `non-glasses-testing`, wajah/latar tanpa kacamata) -> 153 latih, 128 uji
+   - Sumber 2 : Hugging Face - Electronic Gadgets Image Dataset (folder `keyboard`, benda lain bukan kelas target) -> 40 latih, 15 uji
+   - URL      : https://github.com/yidarvin/glasses & https://huggingface.co/datasets/habibCSEBRUR/electronic-gadgets-image-dataset
+   - Jumlah   : 193 gambar latih, 143 gambar uji
+
+Total: 680 gambar latih, 315 gambar uji.
+Lokasi penyimpanan lokal:
+- dataset/latih/<nama_kelas>/
+- dataset/uji/<nama_kelas>/

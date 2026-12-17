@@ -1,0 +1,17 @@
+Data latih: 680 foto (+6x augmentasi), data uji: 315 foto
+Waktu ekstraksi fitur + pelatihan: 46.2 detik
+Akurasi (tanpa ambang): 0.9556
+kelas        presisi  recall  f1     n
+mouse        0.865    0.800   0.831  40
+kacamata     1.000    1.000   1.000  52
+sepatu       0.976    1.000   0.988  40
+hp           0.886    0.975   0.929  40
+kosong       0.979    0.965   0.972  143
+Macro-F1: 0.9438
+
+Evaluasi per gambar dengan AMBANG = 0.8
+Perintah benar          : 299/315 (0.949)
+Gerak SALAH (berbahaya) : 10/315 (0.032)
+Objek ada tapi berhenti : 6/315 (aman, tapi robot tidak merespons)
+Kelas kosong memicu gerak: 5/143 (0.035)
+Catatan: ini per gambar. Di robot ada syarat JUMLAH_STABIL frame, jadi gerak salah nyata biasanya lebih jarang. Ukur dengan 4_analisis_log.py.
