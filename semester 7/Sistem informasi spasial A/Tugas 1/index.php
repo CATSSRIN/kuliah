@@ -57,7 +57,7 @@
             </div>
 
             <!-- Legend -->
-            <div class="section-title">🎨 Legenda Populasi</div>
+            <div class="section-title">Legenda Populasi</div>
             <div class="legend-container">
                 <div class="legend-gradient"></div>
                 <div class="legend-labels">
@@ -108,7 +108,7 @@
         </div>
 
         <div class="sidebar-footer">
-            Data penduduk: <a href="https://surabayakota.bps.go.id" target="_blank">BPS Kota Surabaya</a> (2023)<br>
+            Data penduduk: <a href="https://surabayakota.bps.go.id" target="_blank">BPS Kota Surabaya</a> (2025)<br>
             Data bus stop & batas wilayah: <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a> via Overpass API<br>
             Tugas 1 — Sistem Informasi Spasial A
         </div>

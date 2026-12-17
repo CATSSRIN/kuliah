@@ -19,8 +19,8 @@ const CONFIG = {
     zoom: 12,
     minZoom: 10,
     maxZoom: 18,
-    // Warna choropleth (YlOrRd)
-    colors: ['#ffffcc', '#ffeda0', '#fed976', '#feb24c', '#fd8d3c', '#fc4e2a', '#e31a1c', '#b10026'],
+    // Warna choropleth (RdOrYl - lebih sedikit merah, lebih banyak kuning)
+    colors: ['#b10026', '#e31a1c', '#fc4e2a', '#fd8d3c', '#feb24c', '#fed976', '#ffeda0', '#ffffcc'],
     // Breakpoints populasi
     breaks: [40000, 60000, 80000, 100000, 130000, 160000, 200000]
 };

@@ -1,0 +1,21 @@
+respondent_id,form_id,query_id,query,method_A,method_B
+R01,Q01_V1,Q01,robot arm,TF-IDF,BM25
+R02,Q01_V2,Q01,robot arm,BM25,TF-IDF
+R03,Q02_V1,Q02,humanoid robot,TF-IDF,BM25
+R04,Q02_V2,Q02,humanoid robot,BM25,TF-IDF
+R05,Q03_V1,Q03,reinforcement learning,TF-IDF,BM25
+R06,Q03_V2,Q03,reinforcement learning,BM25,TF-IDF
+R07,Q04_V1,Q04,autonomous navigation,TF-IDF,BM25
+R08,Q04_V2,Q04,autonomous navigation,BM25,TF-IDF
+R09,Q05_V1,Q05,robot grasping,TF-IDF,BM25
+R10,Q05_V2,Q05,robot grasping,BM25,TF-IDF
+R11,Q06_V1,Q06,computer vision,TF-IDF,BM25
+R12,Q06_V2,Q06,computer vision,BM25,TF-IDF
+R13,Q07_V1,Q07,human robot interaction,TF-IDF,BM25
+R14,Q07_V2,Q07,human robot interaction,BM25,TF-IDF
+R15,Q08_V1,Q08,motion planning,TF-IDF,BM25
+R16,Q08_V2,Q08,motion planning,BM25,TF-IDF
+R17,Q09_V1,Q09,multi robot coordination,TF-IDF,BM25
+R18,Q09_V2,Q09,multi robot coordination,BM25,TF-IDF
+R19,Q10_V1,Q10,robotic manipulation,TF-IDF,BM25
+R20,Q10_V2,Q10,robotic manipulation,BM25,TF-IDF

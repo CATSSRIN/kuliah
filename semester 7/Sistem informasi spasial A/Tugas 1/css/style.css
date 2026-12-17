@@ -117,7 +117,7 @@ body {
 .legend-gradient {
     height: 16px;
     border-radius: 4px;
-    background: linear-gradient(to right, #ffffcc, #ffeda0, #fed976, #feb24c, #fd8d3c, #fc4e2a, #e31a1c, #b10026);
+    background: linear-gradient(to right, #b10026, #e31a1c, #fc4e2a, #fd8d3c, #feb24c, #fed976, #ffeda0, #ffffcc);
     margin-bottom: 6px;
 }
 

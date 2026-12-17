@@ -1,7 +1,7 @@
 <?php
 /**
  * API Endpoint: Data Penduduk per Kecamatan - Kota Surabaya
- * Sumber Data: BPS Kota Surabaya (bps.go.id) - Proyeksi Penduduk 2023
+ * Sumber Data: BPS Kota Surabaya (bps.go.id) - Kota Surabaya Dalam Angka 2025
  * 
  * Endpoint ini menyediakan data jumlah penduduk, luas wilayah,
  * dan jumlah kelurahan untuk setiap kecamatan di Kota Surabaya.
@@ -11,15 +11,15 @@ header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 
 $data = [
-    "sumber" => "BPS Kota Surabaya - Proyeksi Penduduk 2023",
-    "tahun" => 2023,
+    "sumber" => "BPS Kota Surabaya - Kota Surabaya Dalam Angka 2025",
+    "tahun" => 2025,
     "satuan_penduduk" => "jiwa",
     "satuan_luas" => "km²",
     "kota" => "Surabaya",
     "kecamatan" => [
         [
             "nama" => "Tegalsari",
-            "penduduk" => 104291,
+            "penduduk" => 98300,
             "luas" => 4.29,
             "kelurahan" => 5,
             "lat" => -7.2756,
@@ -27,7 +27,7 @@ $data = [
         ],
         [
             "nama" => "Genteng",
-            "penduduk" => 60550,
+            "penduduk" => 58700,
             "luas" => 1.73,
             "kelurahan" => 5,
             "lat" => -7.2644,
@@ -35,7 +35,7 @@ $data = [
         ],
         [
             "nama" => "Bubutan",
-            "penduduk" => 103550,
+            "penduduk" => 97300,
             "luas" => 3.86,
             "kelurahan" => 5,
             "lat" => -7.2503,
@@ -43,7 +43,7 @@ $data = [
         ],
         [
             "nama" => "Simokerto",
-            "penduduk" => 100050,
+            "penduduk" => 92700,
             "luas" => 2.59,
             "kelurahan" => 5,
             "lat" => -7.2456,
@@ -51,7 +51,7 @@ $data = [
         ],
         [
             "nama" => "Pabean Cantian",
-            "penduduk" => 82440,
+            "penduduk" => 74500,
             "luas" => 6.80,
             "kelurahan" => 5,
             "lat" => -7.2260,
@@ -59,7 +59,7 @@ $data = [
         ],
         [
             "nama" => "Semampir",
-            "penduduk" => 190120,
+            "penduduk" => 182400,
             "luas" => 8.76,
             "kelurahan" => 5,
             "lat" => -7.2185,
@@ -67,7 +67,7 @@ $data = [
         ],
         [
             "nama" => "Krembangan",
-            "penduduk" => 119800,
+            "penduduk" => 115300,
             "luas" => 8.34,
             "kelurahan" => 5,
             "lat" => -7.2285,
@@ -75,7 +75,7 @@ $data = [
         ],
         [
             "nama" => "Kenjeran",
-            "penduduk" => 154670,
+            "penduduk" => 181300,
             "luas" => 7.77,
             "kelurahan" => 4,
             "lat" => -7.2240,
@@ -83,7 +83,7 @@ $data = [
         ],
         [
             "nama" => "Bulak",
-            "penduduk" => 42350,
+            "penduduk" => 47100,
             "luas" => 6.72,
             "kelurahan" => 4,
             "lat" => -7.2422,
@@ -91,7 +91,7 @@ $data = [
         ],
         [
             "nama" => "Tambaksari",
-            "penduduk" => 223530,
+            "penduduk" => 227000,
             "luas" => 8.99,
             "kelurahan" => 8,
             "lat" => -7.2583,
@@ -99,7 +99,7 @@ $data = [
         ],
         [
             "nama" => "Gubeng",
-            "penduduk" => 139210,
+            "penduduk" => 133800,
             "luas" => 7.99,
             "kelurahan" => 6,
             "lat" => -7.2778,
@@ -107,7 +107,7 @@ $data = [
         ],
         [
             "nama" => "Rungkut",
-            "penduduk" => 108760,
+            "penduduk" => 121900,
             "luas" => 21.08,
             "kelurahan" => 6,
             "lat" => -7.3228,
@@ -115,7 +115,7 @@ $data = [
         ],
         [
             "nama" => "Tenggilis Mejoyo",
-            "penduduk" => 56870,
+            "penduduk" => 59000,
             "luas" => 5.52,
             "kelurahan" => 5,
             "lat" => -7.3178,
@@ -123,7 +123,7 @@ $data = [
         ],
         [
             "nama" => "Gunung Anyar",
-            "penduduk" => 54210,
+            "penduduk" => 61600,
             "luas" => 9.71,
             "kelurahan" => 4,
             "lat" => -7.3417,
@@ -131,7 +131,7 @@ $data = [
         ],
         [
             "nama" => "Sukolilo",
-            "penduduk" => 108430,
+            "penduduk" => 115100,
             "luas" => 23.69,
             "kelurahan" => 7,
             "lat" => -7.2939,
@@ -139,7 +139,7 @@ $data = [
         ],
         [
             "nama" => "Mulyorejo",
-            "penduduk" => 85270,
+            "penduduk" => 87600,
             "luas" => 14.21,
             "kelurahan" => 6,
             "lat" => -7.2678,
@@ -147,7 +147,7 @@ $data = [
         ],
         [
             "nama" => "Sawahan",
-            "penduduk" => 207340,
+            "penduduk" => 199300,
             "luas" => 6.93,
             "kelurahan" => 6,
             "lat" => -7.2811,
@@ -155,7 +155,7 @@ $data = [
         ],
         [
             "nama" => "Wonokromo",
-            "penduduk" => 164530,
+            "penduduk" => 155000,
             "luas" => 8.47,
             "kelurahan" => 6,
             "lat" => -7.2989,
@@ -163,7 +163,7 @@ $data = [
         ],
         [
             "nama" => "Karangpilang",
-            "penduduk" => 72480,
+            "penduduk" => 75600,
             "luas" => 9.23,
             "kelurahan" => 4,
             "lat" => -7.3320,
@@ -171,7 +171,7 @@ $data = [
         ],
         [
             "nama" => "Dukuh Pakis",
-            "penduduk" => 60490,
+            "penduduk" => 59500,
             "luas" => 9.94,
             "kelurahan" => 4,
             "lat" => -7.2928,
@@ -179,7 +179,7 @@ $data = [
         ],
         [
             "nama" => "Wiyung",
-            "penduduk" => 68750,
+            "penduduk" => 75400,
             "luas" => 12.46,
             "kelurahan" => 4,
             "lat" => -7.3156,
@@ -187,7 +187,7 @@ $data = [
         ],
         [
             "nama" => "Gayungan",
-            "penduduk" => 45680,
+            "penduduk" => 44000,
             "luas" => 6.07,
             "kelurahan" => 4,
             "lat" => -7.3289,
@@ -195,7 +195,7 @@ $data = [
         ],
         [
             "nama" => "Wonocolo",
-            "penduduk" => 80340,
+            "penduduk" => 80000,
             "luas" => 6.77,
             "kelurahan" => 5,
             "lat" => -7.3194,
@@ -203,7 +203,7 @@ $data = [
         ],
         [
             "nama" => "Jambangan",
-            "penduduk" => 49210,
+            "penduduk" => 54200,
             "luas" => 4.19,
             "kelurahan" => 4,
             "lat" => -7.3261,
@@ -211,7 +211,7 @@ $data = [
         ],
         [
             "nama" => "Tandes",
-            "penduduk" => 91430,
+            "penduduk" => 91900,
             "luas" => 11.07,
             "kelurahan" => 6,
             "lat" => -7.2556,
@@ -219,7 +219,7 @@ $data = [
         ],
         [
             "nama" => "Sukomanunggal",
-            "penduduk" => 100490,
+            "penduduk" => 104800,
             "luas" => 9.23,
             "kelurahan" => 6,
             "lat" => -7.2694,
@@ -227,7 +227,7 @@ $data = [
         ],
         [
             "nama" => "Asemrowo",
-            "penduduk" => 45960,
+            "penduduk" => 48000,
             "luas" => 15.44,
             "kelurahan" => 3,
             "lat" => -7.2417,
@@ -235,7 +235,7 @@ $data = [
         ],
         [
             "nama" => "Benowo",
-            "penduduk" => 62340,
+            "penduduk" => 73300,
             "luas" => 26.37,
             "kelurahan" => 4,
             "lat" => -7.2333,
@@ -243,7 +243,7 @@ $data = [
         ],
         [
             "nama" => "Pakal",
-            "penduduk" => 50870,
+            "penduduk" => 62700,
             "luas" => 22.07,
             "kelurahan" => 5,
             "lat" => -7.2483,
@@ -251,7 +251,7 @@ $data = [
         ],
         [
             "nama" => "Lakarsantri",
-            "penduduk" => 55690,
+            "penduduk" => 64100,
             "luas" => 18.99,
             "kelurahan" => 6,
             "lat" => -7.2917,
@@ -259,7 +259,7 @@ $data = [
         ],
         [
             "nama" => "Sambikerep",
-            "penduduk" => 60510,
+            "penduduk" => 67900,
             "luas" => 23.68,
             "kelurahan" => 4,
             "lat" => -7.2761,
