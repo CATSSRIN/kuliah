@@ -108,7 +108,7 @@
         </div>
 
         <div class="sidebar-footer">
-            Data penduduk: <a href="https://surabayakota.bps.go.id" target="_blank">BPS Kota Surabaya</a> (2025)<br>
+            Data penduduk: <a href="https://ckan.surabaya.go.id/dataset/f67cdc1a-e51f-41db-843b-f6a4ee5fa0e5" target="_blank">Open Data Pemkot Surabaya (Dispendukcapil)</a> via CKAN API (2026)<br>
             Data bus stop & batas wilayah: <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a> via Overpass API<br>
             Tugas 1 — Sistem Informasi Spasial A
         </div>

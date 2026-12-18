@@ -1,17 +1,159 @@
 <?php
 /**
  * API Endpoint: Data Penduduk per Kecamatan - Kota Surabaya
- * Sumber Data: BPS Kota Surabaya (bps.go.id) - Kota Surabaya Dalam Angka 2025
- * 
- * Endpoint ini menyediakan data jumlah penduduk, luas wilayah,
- * dan jumlah kelurahan untuk setiap kecamatan di Kota Surabaya.
+ * Sumber Utama: Open Data Pemerintah Kota Surabaya (CKAN API - Dispendukcapil)
+ *               Dataset ID: f67cdc1a-e51f-41db-843b-f6a4ee5fa0e5 (Jumlah penduduk)
+ * Sumber Fallback: BPS Kota Surabaya - Kota Surabaya Dalam Angka 2025
+ *
+ * Endpoint ini menarik data penduduk terbaru per kecamatan dari CKAN API
+ * Open Data Surabaya, menyimpannya ke cache lokal (7 hari), dan menggabungkannya
+ * dengan metadata luas wilayah serta koordinat pusat kecamatan.
  */
 
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 
+$CKAN_PACKAGE_URL = 'https://ckan.surabaya.go.id/api/3/action/package_show?id=f67cdc1a-e51f-41db-843b-f6a4ee5fa0e5';
+$CACHE_DIR = __DIR__ . '/../cache/';
+$CACHE_FILE = $CACHE_DIR . 'penduduk_cache.json';
+$CACHE_TTL = 86400 * 7; // Cache berlaku 7 hari
+$forceRefresh = isset($_GET['refresh']) || isset($_GET['force']);
+
+// Cek cache terlebih dahulu
+if (!$forceRefresh && file_exists($CACHE_FILE) && (time() - filemtime($CACHE_FILE)) < $CACHE_TTL) {
+    header('X-Cache-Status: HIT');
+    echo file_get_contents($CACHE_FILE);
+    exit;
+}
+
+/**
+ * Helper HTTP GET menggunakan cURL (dengan retry untuk koneksi tidak stabil)
+ */
+function fetchUrl($url, $timeout = 25, $retries = 3) {
+    for ($attempt = 1; $attempt <= $retries; $attempt++) {
+        $ch = curl_init($url);
+        curl_setopt_array($ch, [
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_FOLLOWLOCATION => true,
+            CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
+            CURLOPT_CONNECTTIMEOUT => 10,
+            CURLOPT_TIMEOUT => $timeout,
+            CURLOPT_SSL_VERIFYPEER => false,
+            CURLOPT_SSL_VERIFYHOST => false,
+            CURLOPT_USERAGENT => 'SurabayaGIS-Prototype/1.0'
+        ]);
+        $body = curl_exec($ch);
+        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        if ($body !== false && $httpCode === 200 && strlen($body) > 0) {
+            return $body;
+        }
+        if ($attempt < $retries) {
+            usleep(250000); // 250ms jeda sebelum coba ulang
+        }
+    }
+    return false;
+}
+
+/**
+ * Ambil & agregasi data penduduk per kecamatan dari CKAN Open Data Surabaya
+ */
+function fetchPendudukFromCkan($packageUrl) {
+    $pkgRaw = fetchUrl($packageUrl, 15);
+    if ($pkgRaw === false) {
+        return null;
+    }
+
+    $pkg = json_decode($pkgRaw, true);
+    if (!is_array($pkg) || empty($pkg['success']) || empty($pkg['result']['resources'])) {
+        return null;
+    }
+
+    // Ambil resource CSV terbaru (elemen terakhir berformat CSV)
+    $csvResources = array_values(array_filter($pkg['result']['resources'], function ($r) {
+        $format = strtoupper($r['format'] ?? '');
+        $url = strtolower($r['url'] ?? '');
+        return $format === 'CSV' && substr($url, -4) === '.csv';
+    }));
+
+    if (empty($csvResources)) {
+        return null;
+    }
+
+    $latestResource = end($csvResources);
+    $csvUrl = $latestResource['url'];
+    $csvRaw = fetchUrl($csvUrl, 20);
+    if ($csvRaw === false) {
+        return null;
+    }
+
+    $lines = explode("\n", trim($csvRaw));
+    if (count($lines) < 2) {
+        return null;
+    }
+
+    $header = str_getcsv(array_shift($lines), ';');
+    $colCount = count($header);
+    if ($colCount < 4) {
+        return null;
+    }
+
+    // Kolom 0: nama_kecamatan, Kolom 1: nama_kelurahan,
+    // Kolom 2..(colCount-2): kelompok usia L/P, Kolom terakhir: jumlah_kk
+    $kecMap = [];
+    foreach ($lines as $line) {
+        if (trim($line) === '') {
+            continue;
+        }
+        $row = str_getcsv($line, ';');
+        if (count($row) < 3) {
+            continue;
+        }
+
+        $rawKec = trim($row[0]);
+        $kecName = trim(preg_replace('/^Kec\.\s*/i', '', $rawKec));
+        if ($kecName === '') {
+            continue;
+        }
+
+        $pop = 0;
+        for ($i = 2; $i < $colCount - 1; $i++) {
+            $pop += (int)($row[$i] ?? 0);
+        }
+
+        $key = strtolower($kecName);
+        if (!isset($kecMap[$key])) {
+            $kecMap[$key] = [
+                'nama' => $kecName,
+                'penduduk' => 0,
+                'kelurahan' => 0
+            ];
+        }
+        $kecMap[$key]['penduduk'] += $pop;
+        $kecMap[$key]['kelurahan'] += 1;
+    }
+
+    if (count($kecMap) < 25) {
+        return null;
+    }
+
+    // Ekstrak tahun dari nama file (misal data-3200-5487-237-6-2026.csv -> 2026)
+    $tahun = (int)date('Y');
+    if (preg_match('/-(\d{4})\.csv$/i', $csvUrl, $m)) {
+        $tahun = (int)$m[1];
+    }
+
+    return [
+        'tahun' => $tahun,
+        'resource_url' => $csvUrl,
+        'kecamatan' => $kecMap
+    ];
+}
+
+// Data referensi kecamatan (luas wilayah km², koordinat pusat, & fallback penduduk BPS 2025)
 $data = [
-    "sumber" => "BPS Kota Surabaya - Kota Surabaya Dalam Angka 2025",
+    "sumber" => "BPS Kota Surabaya - Kota Surabaya Dalam Angka 2025 (Fallback)",
     "tahun" => 2025,
     "satuan_penduduk" => "jiwa",
     "satuan_luas" => "km²",
@@ -268,6 +410,26 @@ $data = [
     ]
 ];
 
+// Coba tarik data terbaru dari Open Data Pemkot Surabaya (CKAN API)
+$ckanResult = fetchPendudukFromCkan($CKAN_PACKAGE_URL);
+$cacheStatus = 'FALLBACK';
+
+if ($ckanResult !== null) {
+    $data['sumber'] = 'Open Data Pemkot Surabaya (Dispendukcapil) via CKAN API';
+    $data['tahun'] = $ckanResult['tahun'];
+    $data['resource_url'] = $ckanResult['resource_url'];
+
+    foreach ($data['kecamatan'] as &$kec) {
+        $key = strtolower($kec['nama']);
+        if (isset($ckanResult['kecamatan'][$key])) {
+            $kec['penduduk'] = $ckanResult['kecamatan'][$key]['penduduk'];
+            $kec['kelurahan'] = $ckanResult['kecamatan'][$key]['kelurahan'];
+        }
+    }
+    unset($kec);
+    $cacheStatus = 'MISS';
+}
+
 // Hitung total
 $totalPenduduk = 0;
 $totalLuas = 0;
@@ -279,4 +441,15 @@ $data['total_penduduk'] = $totalPenduduk;
 $data['total_luas'] = round($totalLuas, 2);
 $data['jumlah_kecamatan'] = count($data['kecamatan']);
 
-echo json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+$jsonOutput = json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+
+// Simpan ke cache jika berhasil menarik dari CKAN
+if ($ckanResult !== null) {
+    if (!is_dir($CACHE_DIR)) {
+        mkdir($CACHE_DIR, 0755, true);
+    }
+    file_put_contents($CACHE_FILE, $jsonOutput);
+}
+
+header('X-Cache-Status: ' . $cacheStatus);
+echo $jsonOutput;
