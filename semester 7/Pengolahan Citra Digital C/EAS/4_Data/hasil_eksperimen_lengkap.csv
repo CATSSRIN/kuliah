@@ -1,0 +1,73 @@
+image,tag,mode,width,height,time_ms,mean_intensity,std_rms_contrast,entropy_bits,sobel_gradient_mean,psnr_db,ssim,output_kb,meta
+normal,original_grayscale,baseline,2498,2057,0.0,134.13,62.22,7.6007,24.44,-,-,529.7,Citra asli grayscale
+pneumonia,original_grayscale,baseline,1224,856,0.0,117.91,54.02,7.4775,17.96,-,-,79.6,Citra asli grayscale
+non_fractured,original_grayscale,baseline,512,512,0.0,95.01,58.64,6.2728,35.83,-,-,65.5,Citra asli grayscale
+im_0003_0001,original_grayscale,baseline,2111,1509,0.0,142.45,60.67,7.6034,23.88,-,-,321.5,Citra asli grayscale
+normal,clahe_A30_R2,clahe,2498,2057,5316.78,140.8,81.13,7.1087,56.98,21.38,0.958,1524.8,
+normal,clahe_A50_R3,clahe,2498,2057,6499.1,142.27,82.01,7.0701,81.0,20.45,0.9495,1817.6,
+normal,clahe_A80_R5,clahe,2498,2057,9308.36,146.33,83.99,6.9555,118.84,18.55,0.9273,2194.9,
+normal,threshold_T128_bin,threshold,2498,2057,1308.45,148.83,125.59,1.412,49.92,9.68,0.6524,862.9,
+normal,threshold_T128_inv,threshold,2498,2057,1388.83,106.17,125.59,1.412,49.92,2.91,-0.6326,863.0,
+normal,both_A50R3_T128,both,2498,2057,7850.91,153.34,124.6,1.7767,129.36,9.64,0.6496,1830.4,
+normal,seg_otsu_overlay,segmentation,2498,2057,2012.63,129.92,55.91,7.0908,20.28,26.28,0.9803,1261.9,Otsu Threshold Otomatis: T = 117 | Area Tersegmentasi: 65.9%
+normal,seg_otsu_mask,segmentation,2498,2057,2258.92,168.03,120.78,1.3365,46.79,9.57,0.6573,821.4,Otsu Threshold Otomatis: T = 117 | Area Tersegmentasi: 65.9%
+normal,seg_kmeans3_overlay,segmentation,2498,2057,1766.41,121.69,49.12,6.8574,15.61,21.67,0.9502,1047.6,"K-Means (K=3) | Centroid Intensitas: [23, 120, 192]"
+normal,seg_kmeans3_isolated,segmentation,2498,2057,1651.53,78.71,95.22,3.7531,37.51,9.97,0.6393,1011.3,"K-Means (K=3) | Centroid Intensitas: [23, 120, 192]"
+normal,seg_adaptive_overlay,segmentation,2498,2057,7597.25,143.71,35.7,6.7891,16.83,19.03,0.8594,1407.3,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 98.4%"
+normal,seg_sobel_overlay,segmentation,2498,2057,5247.5,134.51,60.7,7.5512,33.66,30.21,0.9919,2577.5,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 15.1%
+normal,clahe_seg_otsu_overlay,clahe_segmentation,2498,2057,8290.57,131.44,70.1,6.7179,63.78,24.73,0.9759,2033.7,Otsu Threshold Otomatis: T = 128 | Area Tersegmentasi: 60.1%
+normal,clahe_seg_otsu_mask,clahe_segmentation,2498,2057,8455.77,153.34,124.6,1.7767,129.36,9.64,0.6496,1830.4,Otsu Threshold Otomatis: T = 128 | Area Tersegmentasi: 60.1%
+normal,clahe_seg_kmeans3_overlay,clahe_segmentation,2498,2057,7963.58,123.92,62.44,6.5651,55.18,24.23,0.9789,1892.5,"K-Means (K=3) | Centroid Intensitas: [14, 126, 222]"
+normal,clahe_seg_adaptive_overlay,clahe_segmentation,2498,2057,13525.52,146.58,52.12,6.8071,70.39,20.38,0.9299,2984.1,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 75.8%"
+normal,clahe_seg_sobel_overlay,clahe_segmentation,2498,2057,11684.28,141.5,70.47,6.8943,60.35,23.48,0.9719,2895.8,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 69.7%
+pneumonia,clahe_A30_R2,clahe,1224,856,1155.82,116.31,74.26,7.5061,41.38,21.58,0.947,272.1,
+pneumonia,clahe_A50_R3,clahe,1224,856,1443.81,118.19,75.14,7.5324,58.61,21.04,0.9406,332.7,
+pneumonia,clahe_A80_R5,clahe,1224,856,2011.24,123.53,77.48,7.5616,89.37,19.49,0.921,408.4,
+pneumonia,threshold_T128_bin,threshold,1224,856,307.89,123.39,127.36,1.2973,29.01,9.52,0.6229,116.4,
+pneumonia,threshold_T128_inv,threshold,1224,856,299.07,131.61,127.36,1.2975,29.01,3.18,-0.6137,116.4,
+pneumonia,both_A50R3_T128,both,1224,856,1480.04,126.83,127.36,1.529,67.21,9.51,0.6229,219.5,
+pneumonia,seg_otsu_overlay,segmentation,1224,856,376.85,116.99,51.47,7.0076,16.08,30.31,0.9894,202.0,Otsu Threshold Otomatis: T = 112 | Area Tersegmentasi: 55.8%
+pneumonia,seg_otsu_mask,segmentation,1224,856,482.01,142.36,126.56,1.3043,30.45,9.36,0.6234,123.1,Otsu Threshold Otomatis: T = 112 | Area Tersegmentasi: 55.8%
+pneumonia,seg_kmeans3_overlay,segmentation,1224,856,312,109.6,45.85,6.8055,14.76,24.54,0.966,205.7,"K-Means (K=3) | Centroid Intensitas: [47, 108, 169]"
+pneumonia,seg_kmeans3_isolated,segmentation,1224,856,316.67,74.23,84.75,3.7775,23.4,12.01,0.7081,154.0,"K-Means (K=3) | Centroid Intensitas: [47, 108, 169]"
+pneumonia,seg_adaptive_overlay,segmentation,1224,856,1675.89,134.49,31.06,6.6702,12.31,19.0,0.8546,183.2,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 99.4%"
+pneumonia,seg_sobel_overlay,segmentation,1224,856,1132.6,119.18,53.31,7.4316,23.53,30.8,0.9909,322.7,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 7%
+pneumonia,clahe_seg_otsu_overlay,clahe_segmentation,1224,856,1743.36,113.01,67.94,7.1171,48.58,23.15,0.9609,359.3,Otsu Threshold Otomatis: T = 112 | Area Tersegmentasi: 54.6%
+pneumonia,clahe_seg_otsu_mask,clahe_segmentation,1224,856,1881.63,139.26,126.81,1.5454,69.61,9.39,0.6229,230.7,Otsu Threshold Otomatis: T = 112 | Area Tersegmentasi: 54.6%
+pneumonia,clahe_seg_kmeans3_overlay,clahe_segmentation,1224,856,1794.27,106.39,60.9,6.9663,44.91,23.42,0.9704,359.8,"K-Means (K=3) | Centroid Intensitas: [26, 112, 194]"
+pneumonia,clahe_seg_adaptive_overlay,clahe_segmentation,1224,856,2710.04,132.13,48.11,7.1045,63.19,21.05,0.9357,611.0,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 82.5%"
+pneumonia,clahe_seg_sobel_overlay,clahe_segmentation,1224,856,2434.88,124.36,64.39,7.3441,64.61,22.39,0.9518,680.6,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 59.5%
+non_fractured,clahe_A30_R2,clahe,512,512,387.54,82.07,83.61,5.9591,75.58,18.78,0.9239,91.6,
+non_fractured,clahe_A50_R3,clahe,512,512,354.22,83.06,85.67,5.9154,101.04,17.9,0.9076,104.7,
+non_fractured,clahe_A80_R5,clahe,512,512,446.18,85.77,90.03,5.7919,140.14,16.29,0.8712,118.6,
+non_fractured,threshold_T128_bin,threshold,512,512,74.95,75.28,116.11,1.5145,79.5,10.52,0.6653,70.8,
+non_fractured,threshold_T128_inv,threshold,512,512,80.38,179.72,116.11,1.5135,79.5,2.61,-0.559,70.8,
+non_fractured,both_A50R3_T128,both,512,512,409.97,79.27,117.72,1.7842,151.88,10.41,0.6625,112.4,
+non_fractured,seg_otsu_overlay,segmentation,512,512,104.13,95.42,56.02,5.958,32.41,28.07,0.9847,84.4,Otsu Threshold Otomatis: T = 102 | Area Tersegmentasi: 42.8%
+non_fractured,seg_otsu_mask,segmentation,512,512,115.92,109.1,125.98,1.6168,81.2,9.93,0.6628,71.2,Otsu Threshold Otomatis: T = 102 | Area Tersegmentasi: 42.8%
+non_fractured,seg_kmeans3_overlay,segmentation,512,512,84.74,88.93,50.59,5.815,26.7,25.08,0.9707,75.0,"K-Means (K=3) | Centroid Intensitas: [42, 113, 184]"
+non_fractured,seg_kmeans3_isolated,segmentation,512,512,88.92,39.72,76.27,2.4825,49.67,11.11,0.561,60.9,"K-Means (K=3) | Centroid Intensitas: [42, 113, 184]"
+non_fractured,seg_adaptive_overlay,segmentation,512,512,377.1,120.24,34.59,5.7982,33.12,16.96,0.8337,94.0,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 93.5%"
+non_fractured,seg_sobel_overlay,segmentation,512,512,245.14,97.84,57.47,6.2035,39.54,26.78,0.9807,115.4,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 28%
+non_fractured,clahe_seg_otsu_overlay,clahe_segmentation,512,512,438.08,79.87,77.88,5.7924,85.95,18.93,0.923,123.8,Otsu Threshold Otomatis: T = 99 | Area Tersegmentasi: 39.9%
+non_fractured,clahe_seg_otsu_mask,clahe_segmentation,512,512,504.26,101.6,124.56,1.8204,156.07,10.06,0.6632,108.4,Otsu Threshold Otomatis: T = 99 | Area Tersegmentasi: 39.9%
+non_fractured,clahe_seg_kmeans3_overlay,clahe_segmentation,512,512,425.23,76.44,70.35,5.6752,74.52,19.68,0.9358,115.1,"K-Means (K=3) | Centroid Intensitas: [9, 110, 214]"
+non_fractured,clahe_seg_adaptive_overlay,clahe_segmentation,512,512,761.49,109.79,53.92,5.9219,96.79,19.3,0.9054,148.9,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 78.8%"
+non_fractured,clahe_seg_sobel_overlay,clahe_segmentation,512,512,601.33,88.92,78.1,5.999,74.5,19.57,0.927,136.3,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 53.3%
+im_0003_0001,clahe_A30_R2,clahe,2111,1509,3577.3,148.99,83.43,7.1547,52.73,20.28,0.946,930.7,
+im_0003_0001,clahe_A50_R3,clahe,2111,1509,4290.39,150.44,83.99,7.1295,74.58,19.64,0.9391,1113.0,
+im_0003_0001,clahe_A80_R5,clahe,2111,1509,5494.06,154.41,85.29,7.0177,109.05,18.18,0.9201,1344.3,
+im_0003_0001,threshold_T128_bin,threshold,2111,1509,869.89,156.25,124.11,1.388,49.38,9.92,0.6608,527.6,
+im_0003_0001,threshold_T128_inv,threshold,2111,1509,921.55,98.75,124.11,1.388,49.38,2.86,-0.6158,527.4,
+im_0003_0001,both_A50R3_T128,both,2111,1509,6261.19,160.88,122.83,1.6838,121.22,9.87,0.6576,1023.4,
+im_0003_0001,seg_otsu_overlay,segmentation,2111,1509,1531.12,135.06,52.78,7.1567,19.67,25.61,0.9796,742.6,Otsu Threshold Otomatis: T = 134 | Area Tersegmentasi: 58.2%
+im_0003_0001,seg_otsu_mask,segmentation,2111,1509,1813.13,148.39,125.67,1.3908,45.98,9.88,0.6591,503.2,Otsu Threshold Otomatis: T = 134 | Area Tersegmentasi: 58.2%
+im_0003_0001,seg_kmeans3_overlay,segmentation,2111,1509,1452.49,126.74,46.92,6.8737,15.94,20.82,0.9444,654.4,"K-Means (K=3) | Centroid Intensitas: [40, 125, 198]"
+im_0003_0001,seg_kmeans3_isolated,segmentation,2111,1509,1048.14,87.19,99.02,3.9195,32.95,9.99,0.6631,578.0,"K-Means (K=3) | Centroid Intensitas: [40, 125, 198]"
+im_0003_0001,seg_adaptive_overlay,segmentation,2111,1509,4844.56,148.37,35.01,6.7964,16.29,19.6,0.8627,798.4,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 98.7%"
+im_0003_0001,seg_sobel_overlay,segmentation,2111,1509,3266.38,142.69,59.12,7.5802,32.47,30.64,0.9923,1524.8,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 13.1%
+im_0003_0001,clahe_seg_otsu_overlay,clahe_segmentation,2111,1509,5574.46,136.97,70.76,6.8011,58.42,23.39,0.9686,1210.5,Otsu Threshold Otomatis: T = 136 | Area Tersegmentasi: 59.9%
+im_0003_0001,clahe_seg_otsu_mask,clahe_segmentation,2111,1509,5547.47,152.86,124.72,1.7117,117.93,9.87,0.6566,1030.3,Otsu Threshold Otomatis: T = 136 | Area Tersegmentasi: 59.9%
+im_0003_0001,clahe_seg_kmeans3_overlay,clahe_segmentation,2111,1509,4956.84,129.07,63.17,6.6844,49.78,22.59,0.972,1114.5,"K-Means (K=3) | Centroid Intensitas: [14, 128, 227]"
+im_0003_0001,clahe_seg_adaptive_overlay,clahe_segmentation,2111,1509,8836.24,151.98,52.67,6.8578,63.56,22.09,0.9503,1817.4,"Adaptive Mean (Radius=5, Offset C=5) | Area Tersegmentasi: 77.8%"
+im_0003_0001,clahe_seg_sobel_overlay,clahe_segmentation,2111,1509,7395.08,149.02,71.67,7.1782,63.55,22.24,0.9601,1937.4,Sobel Edge Segmentation (Ambang Gradien=40) | Kontur Terdeteksi: 66.8%

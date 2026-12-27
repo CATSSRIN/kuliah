@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usulan Penelitian UAS Visi Komputer A - Caezarlov Nugraha (23081010182)</title>
+    <style>
+    @page {
+      size: A4 portrait;
+      margin: 25mm 25mm 25mm 28mm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Times New Roman', Times, serif;
+        font-size: 10.5pt;
+        color: #000000;
+      }
+    }
+
+    @page :first {
+      margin: 25mm 25mm 25mm 28mm;
+      @bottom-right { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      color: #000000;
+      background: #FFFFFF;
+    }
+
+    /* ================= COVER PAGE (SIMPLE ACADEMIC) ================= */
+    .cover-page {
+      height: 247mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      padding: 6mm 4mm;
+      background: #FFFFFF;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .cover-top-bar {
+      width: 100%;
+      padding-bottom: 6px;
+    }
+
+    .cover-doc-type {
+      font-size: 16pt;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #000000;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .cover-course {
+      font-size: 12pt;
+      font-weight: bold;
+      color: #000000;
+      text-transform: uppercase;
+    }
+
+    .cover-title-block {
+      margin: 10px 0;
+      padding: 8px 6px;
+    }
+
+    .cover-title {
+      font-size: 14pt;
+      font-weight: bold;
+      line-height: 1.45;
+      color: #000000;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .cover-subtitle {
+      font-size: 11.5pt;
+      color: #222222;
+      line-height: 1.45;
+      font-style: italic;
+    }
+
+    .cover-logo-wrap {
+      margin: 8px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .cover-logo-wrap img {
+      width: 46mm;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .cover-author-card {
+      width: 82%;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    .cover-author-card .label-top {
+      text-align: center;
+      font-size: 12pt;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 10px;
+    }
+
+    .author-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12pt;
+    }
+
+    .author-table td {
+      padding: 3px 4px;
+      vertical-align: top;
+      color: #000000;
+    }
+
+    .author-table td:first-child {
+      width: 36%;
+      font-weight: normal;
+    }
+
+    .author-table td:nth-child(2) {
+      width: 4%;
+    }
+
+    .author-table td:last-child {
+      font-weight: bold;
+    }
+
+    .cover-footer {
+      width: 100%;
+      padding-top: 8px;
+      font-size: 12pt;
+      font-weight: bold;
+      color: #000000;
+      line-height: 1.45;
+      text-transform: uppercase;
+    }
+
+    .cover-year {
+      font-size: 12pt;
+      margin-top: 4px;
+    }
+
+    /* ================= FRONT MATTER ================= */
+    .front-matter {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .section-banner {
+      color: #000000;
+      border-bottom: 1.5px solid #000000;
+      padding: 0 0 4px 0;
+      font-size: 13pt;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-top: 22px;
+      margin-bottom: 12px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .section-banner.first-top {
+      margin-top: 0;
+    }
+
+    .section-banner .sec-tag {
+      display: none;
+    }
+
+    h2 {
+      color: #000000;
+      font-size: 12pt;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    h3 {
+      color: #000000;
+      font-size: 12pt;
+      font-weight: bold;
+      font-style: italic;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    p {
+      text-align: justify;
+      margin-bottom: 9px;
+      font-size: 12pt;
+    }
+
+    ul, ol {
+      margin-left: 22px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      text-align: justify;
+      font-size: 12pt;
+    }
+
+    /* Simple Academic Callout / Note Box */
+    .callout, .callout.gold, .callout.blue {
+      background: #FFFFFF;
+      border: 1px solid #888888;
+      padding: 10px 14px;
+      margin: 12px 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout-title, .callout.gold .callout-title, .callout.blue .callout-title {
+      font-weight: bold;
+      font-size: 12pt;
+      color: #000000;
+      margin-bottom: 6px;
+    }
+
+    /* Equations (Classic Academic, No Box) */
+    .equation-box {
+      padding: 6px 8px;
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .eq-formula {
+      flex: 1;
+      text-align: center;
+    }
+
+    .eq-num {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 12pt;
+      color: #000000;
+      margin-left: 12px;
+    }
+
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 3px;
+      font-size: 0.92em;
+    }
+
+    .frac .num {
+      border-bottom: 1px solid #000000;
+      padding: 0 3px 1px 3px;
+    }
+
+    .frac .den {
+      padding: 1px 3px 0 3px;
+    }
+
+    /* Tables (Classic Academic Black & White) */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 10.5pt;
+      line-height: 1.38;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    table.data-table th {
+      background: #F2F2F2;
+      color: #000000;
+      font-weight: bold;
+      padding: 6px 7px;
+      text-align: left;
+      border: 1px solid #333333;
+    }
+
+    table.data-table td {
+      padding: 5px 7px;
+      border: 1px solid #333333;
+      vertical-align: top;
+      color: #000000;
+    }
+
+    table.data-table tr:nth-child(even) td {
+      background: #FFFFFF;
+    }
+
+    table.data-table tr.highlight-row td {
+      background: #FAFAFA;
+    }
+
+    .table-caption {
+      font-size: 11pt;
+      font-weight: bold;
+      color: #000000;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    /* Figures */
+    .figure-box {
+      text-align: center;
+      margin: 14px 0;
+      padding: 4px 0;
+      background: #FFFFFF;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .figure-box img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .figure-caption {
+      font-size: 10.5pt;
+      color: #000000;
+      font-style: italic;
+      margin-top: 6px;
+      text-align: justify;
+    }
+
+    /* Classic Academic Algorithm Block (White Background) */
+    .algo-box {
+      background: #FFFFFF;
+      color: #000000;
+      border-top: 1.5px solid #000000;
+      border-bottom: 1.5px solid #000000;
+      padding: 10px 8px;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 9.2pt;
+      line-height: 1.42;
+      margin: 12px 0;
+      white-space: pre-wrap;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .algo-title {
+      font-family: 'Times New Roman', Times, serif;
+      font-size: 11pt;
+      font-weight: bold;
+      color: #000000;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #666666;
+      padding-bottom: 4px;
+    }
+
+    /* TOC */
+    .toc-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+      border-bottom: 1px dotted #999999;
+      font-size: 11.5pt;
+    }
+
+    .toc-item.major {
+      font-weight: bold;
+      color: #000000;
+      margin-top: 3px;
+    }
+
+    .toc-item.sub {
+      padding-left: 20px;
+      color: #000000;
+      font-size: 11pt;
+    }
+
+    /* Gantt chart styling */
+    .gantt-cell {
+      text-align: center !important;
+      padding: 4px 2px !important;
+      font-size: 9pt;
+    }
+    .gantt-on {
+      background: #333333 !important;
+      color: #FFFFFF !important;
+      font-weight: bold;
+    }
+
+    /* Bibliography */
+    .bib-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .bib-list li {
+      padding-left: 28px;
+      text-indent: -28px;
+      margin-bottom: 4.5px;
+      font-size: 10.8pt;
+      line-height: 1.38;
+    }
+
+    .badge {
+      font-weight: bold;
+      font-size: 9.5pt;
+      font-style: italic;
+    }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 10.5pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===================================================================== -->
+  <!-- 1. COVER PAGE                                                         -->
+  <!-- ===================================================================== -->
+  <div class="cover-page">
+    <div class="cover-top-bar">
+      <div class="cover-doc-type">USULAN PENELITIAN</div>
+      <div class="cover-course">UJIAN AKHIR SEMESTER (UAS) — MATA KULIAH VISI KOMPUTER A</div>
+    </div>
+
+    <div class="cover-title-block">
+      <div class="cover-title">
+        OPTIMASI DETEKSI OBJEK KECIL SECARA <em>REAL-TIME</em> DAN <em>END-TO-END</em> PADA CITRA DRONE (UAV) BERBASIS ARSITEKTUR YOLOv10 DENGAN <em>DETAIL-PRESERVING STRIDE-4 GRAFTING</em>, <em>AREA ATTENTION</em>, DAN <em>HYBRID WASSERSTEIN-IoU LOSS</em>
+      </div>
+      <div class="cover-subtitle">
+        Berdasarkan Makalah Rujukan Utama Tugas 2: <em>"YOLOv10: Real-Time End-to-End Object Detection"</em> (Wang et al., NeurIPS 2024) serta Studi Pendukung Terkini Bidang <em>Aerial Small Object Detection</em> (2024–2026)
+      </div>
+    </div>
+
+    <div class="cover-logo-wrap">
+      <img src="assets/logo_upn_jatim.png" alt="Logo Resmi UPN Veteran Jawa Timur" />
+    </div>
+
+    <div class="cover-author-card">
+      <div class="label-top">Disusun Oleh:</div>
+      <table class="author-table">
+        <tr>
+          <td>Nama Mahasiswa</td><td>:</td><td>Caezarlov Nugraha</td>
+        </tr>
+        <tr>
+          <td>NPM</td><td>:</td><td>23081010182</td>
+        </tr>
+        <tr>
+          <td>Mata Kuliah / Kelas</td><td>:</td><td>Visi Komputer A</td>
+        </tr>
+        <tr>
+          <td>Program Studi</td><td>:</td><td>Informatika</td>
+        </tr>
+        <tr>
+          <td>Fakultas</td><td>:</td><td>Fakultas Ilmu Komputer</td>
+        </tr>
+        <tr>
+          <td>Institusi</td><td>:</td><td>Universitas Pembangunan Nasional "Veteran" Jawa Timur</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="cover-footer">
+      PROGRAM STUDI INFORMATIKA — FAKULTAS ILMU KOMPUTER<br />
+      UNIVERSITAS PEMBANGUNAN NASIONAL "VETERAN" JAWA TIMUR
+      <div class="cover-year">SURABAYA — 2026</div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. RINGKASAN EKSEKUTIF & STRUKTUR DOKUMEN                             -->
+  <!-- ===================================================================== -->
+  <div class="front-matter">
+    <div class="section-banner first-top">
+      <span>RINGKASAN EKSEKUTIF USULAN PENELITIAN</span>
+      <span class="sec-tag">ABSTRAK PROPOSAL</span>
+    </div>
+
+    <p>
+      Deteksi objek secara <em>real-time</em> merupakan komponen fundamental dalam sistem persepsi visi komputer modern, khususnya pada wahana nirawak atau <em>Unmanned Aerial Vehicle</em> (UAV) untuk kebutuhan pemantauan lalu lintas cerdas, operasi pencarian dan penyelamatan (SAR), pengawasan infrastruktur, serta pertanian presisi. Kemajuan mutakhir yang dipelopori oleh makalah rujukan utama Tugas 2, yaitu <strong>YOLOv10</strong> (Wang et al., NeurIPS 2024), berhasil menghilangkan ketergantungan terhadap tahap pasca-pemrosesan <em>Non-Maximum Suppression</em> (NMS) melalui strategi <em>Consistent Dual Assignments</em> serta memangkas redundansi komputasi lewat <em>Holistic Efficiency-Accuracy Driven Model Design</em>. Namun, penerapan langsung YOLOv10 standar pada citra drone berhadapan dengan penurunan akurasi yang signifikan akibat karakteristik unik citra udara: pada dataset standar <strong>VisDrone-DET2019</strong>, sebanyak <strong>60,5%</strong> dari 343.204 <em>bounding box</em> berukuran di bawah 32×32 piksel (dan <strong>26,0%</strong> di bawah 16×16 piksel), sehingga pada konfigurasi kepala standar P3–P5 (stride 8, 16, 32), terdapat <strong>16,6%</strong> objek latih yang sama sekali tidak memiliki satu pun titik pusat <em>anchor</em> di dalam kotaknya.
+    </p>
+    <p>
+      Penelitian terkini tahun 2025–2026 oleh Nayeem et al. (2026) dan Si et al. (2026) juga membuktikan dua jebakan kritis dalam modifikasi YOLOv10 untuk citra UAV: (1) modifikasi arsitektural naif yang memutus kompatibilitas bobot <em>pretrained</em> tulang punggung (<em>backbone</em>) atau mengganti kepala P5 dengan P2 secara sembarangan justru memicu penurunan akurasi hingga <strong>−7,8%</strong> mAP@0.5 akibat <em>interaction penalty</em>; dan (2) penyisipan cabang stride-4 (<em>P2-Graft</em>) secara konvensional menggandakan beban komputasi dari 6,6 menjadi 13,7 GFLOPs sehingga kalah efisien dibandingkan peningkatan resolusi input pada anggaran GFLOPs setara.
+    </p>
+    <p>
+      Untuk menjawab kesenjangan tersebut, usulan penelitian ini merancang arsitektur <strong>UE-YOLOv10 (<em>UAV End-to-End YOLOv10</em>)</strong> yang mengintegrasikan empat inovasi secara sinergis di atas fondasi YOLOv10: (1) <strong>Inverse Bidirectional Sampling (IBS)</strong> pada tahap awal tulang punggung untuk mencegah hilangnya detail spasial frekuensi tinggi saat <em>downsampling</em>; (2) <strong>Warm-Start Detail-Injected P2 Neck</strong> disertai <strong>Scale-Aware Cross-Fusion (SACF)</strong> yang menjaga keutuhan seluruh tensor bobot <em>pretrained</em> COCO sekaligus menyesuaikan operator fusi (perkalian antar-grup untuk varian kompak N/S, aditif untuk varian M/L); (3) integrasi <strong>Area Attention (A<sup>2</sup>)</strong> berbiaya rendah (partisi l = 4, kompleksitas &frac12; n<sup>2</sup>hd) guna menekan <em>background clutter</em> citra udara; serta (4) <strong>NWD-Aware Consistent Dual Assignments</strong> yang memadukan metrik <em>Normalized Wasserstein Distance</em> (NWD) dengan IoU pada fungsi pencocokan dan kerugian regresi <em>bounding box</em> agar objek sangat kecil (&lt;16×16 piksel) tetap memperoleh sinyal gradien yang halus tanpa mengorbankan inferensi <em>NMS-free</em>. Pengujian akan dijalankan secara ketat menggunakan pelatihan <em>multi-seed</em> pada <strong>VisDrone-DET2019</strong>, uji generalisasi lintas-domain pada <strong>UAVDT</strong> dan <strong>HazyDet</strong>, uji kesetaraan komputasi (<em>iso-FLOPs</em>), studi ablasi interaksi komponen, serta dekomposisi galat menggunakan kerangka <strong>TIDE</strong>.
+    </p>
+
+    <div class="callout gold">
+      <div class="callout-title">Peta Keterkaitan Rujukan Utama (Tugas 2) dan Arah Pengembangan UAS</div>
+      <ul style="margin-bottom:0;">
+        <li><strong>Makalah Rujukan Utama (Tugas 2):</strong> Ao Wang et al. (2024), <em>"YOLOv10: Real-Time End-to-End Object Detection"</em>, NeurIPS 2024 (arXiv:2405.14458v2).</li>
+        <li><strong>Gap yang Dipecahkan:</strong> Keterbatasan YOLOv10 standar pada objek udara berukuran &lt;32×32 px, hilangnya detail akibat <em>strided convolution</em>, serta kegagalan komposabilitas saat modifikasi naif diterapkan.</li>
+        <li><strong>Sumber Pendukung Inti (2024–2026):</strong> Nayeem et al. (2026) [<em>P2-Graft &amp; Composability</em>], Si et al. (2026) [<em>FRFDet: IBS &amp; SFRCF</em>], Tian et al. (2025) [<em>YOLOv12: Area Attention</em>], Xiao et al. (2025) [<em>FBRT-YOLO</em>], Li et al. (2025) [<em>RemDet</em>], dan Wang et al. (2021) [<em>NWD</em>].</li>
+      </ul>
+    </div>
+
+    <div class="section-banner" style="page-break-before: always; break-before: page; margin-top: 0;">
+      <span>DAFTAR ISI USULAN PENELITIAN</span>
+      <span class="sec-tag">NAVIGASI BAB</span>
+    </div>
+    <ul class="toc-list">
+      <li class="toc-item major"><span>1. Halaman Sampul (Cover)</span><span>Sampul</span></li>
+      <li class="toc-item major"><span>Ringkasan Eksekutif &amp; Daftar Isi</span><span>ii</span></li>
+      <li class="toc-item major"><span>a. Latar Belakang</span><span>Bagian A</span></li>
+      <li class="toc-item sub"><span>a.1. Konteks Persepsi Visi Komputer pada Wahana Nirawak (UAV)</span><span></span></li>
+      <li class="toc-item sub"><span>a.2. Tinjauan Kritis Makalah Rujukan Utama (YOLOv10, NeurIPS 2024)</span><span></span></li>
+      <li class="toc-item sub"><span>a.3. Kesenjangan Ilmiah (Research Gap) &amp; Sintesis Literatur Pendukung 2024–2026</span><span></span></li>
+      <li class="toc-item major"><span>b. Perumusan Masalah</span><span>Bagian B</span></li>
+      <li class="toc-item major"><span>c. Tujuan Penelitian &amp; Kontribusi yang Diharapkan</span><span>Bagian C</span></li>
+      <li class="toc-item major"><span>d. Langkah-langkah Penelitian &amp; Rencana Jadwal</span><span>Bagian D</span></li>
+      <li class="toc-item major"><span>e. Perancangan Metode (Arsitektur UE-YOLOv10)</span><span>Bagian E</span></li>
+      <li class="toc-item sub"><span>e.1. Ikhtisar Arsitektur &amp; Strategi Preservasi Bobot Pretrained</span><span></span></li>
+      <li class="toc-item sub"><span>e.2. Detail-Preserving Symmetric Sampling (IBS-Stem)</span><span></span></li>
+      <li class="toc-item sub"><span>e.3. Warm-Start P2-FPN &amp; Scale-Aware Cross-Fusion (SACF)</span><span></span></li>
+      <li class="toc-item sub"><span>e.4. Integrasi Area Attention (A<sup>2</sup>) dan Partial Self-Attention (PSA)</span><span></span></li>
+      <li class="toc-item sub"><span>e.5. NWD-Aware Consistent Dual Assignments &amp; Hybrid Loss Function</span><span></span></li>
+      <li class="toc-item major"><span>f. Dataset &amp; Strategi Pra-Pemrosesan</span><span>Bagian F</span></li>
+      <li class="toc-item major"><span>g. Skenario Pengujian &amp; Protokol Evaluasi</span><span>Bagian G</span></li>
+      <li class="toc-item major"><span>h. Daftar Pustaka</span><span>Bagian H</span></li>
+    </ul>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- A. LATAR BELAKANG                                                     -->
+  <!-- ===================================================================== -->
+  <div class="section-banner first-top">
+    <span>a. LATAR BELAKANG</span>
+    <span class="sec-tag">BAGIAN A</span>
+  </div>
+
+  <h2>a.1. Konteks Persepsi Visi Komputer pada Wahana Nirawak (UAV)</h2>
+  <p>
+    Visi komputer berbasis pembelajaran mendalam (<em>deep learning</em>) telah mengalami akselerasi pesat dalam satu dekade terakhir dan menjadi tulang punggung berbagai aplikasi otonom, mulai dari kendaraan swakemudi, robotika industri, pengawasan lalu lintas cerdas, hingga pemantauan lingkungan dan pertanian presisi menggunakan wahana nirawak (<em>Unmanned Aerial Vehicle</em> / UAV). Pada skenario operasi UAV, kamera yang terpasang pada drone memindai area yang sangat luas dari ketinggian puluhan hingga ratusan meter dengan keterbatasan daya komputasi <em>onboard</em> (seperti modul edge GPU atau akselerator tertanam) serta tuntutan latensi rendah agar keputusan navigasi maupun deteksi target dapat berlangsung secara <em>real-time</em>.
+  </p>
+  <p>
+    Berbeda dari citra fotografi konvensional berorientasi horizontal seperti pada dataset MS COCO (Lin et al., 2014), citra tangkapan drone memiliki karakteristik visual yang jauh lebih ekstrem: (1) skala objek yang sangat kecil (<em>tiny objects</em>), di mana target seperti pejalan kaki, pengendara sepeda motor, atau kendaraan dari ketinggian udara sering kali hanya menempati area kurang dari 32×32 piksel dan secara keseluruhan objek valid hanya mencakup kurang dari 8% total luas piksel citra (Si et al., 2026); (2) variasi sudut pandang, skala, dan oklusi padat antar-objek pada area persimpangan atau kerumunan; serta (3) dominasi <em>background clutter</em> berupa struktur atap bangunan, pepohonan, bayangan, maupun gangguan atmosferik seperti kabut dan pencahayaan rendah (Feng et al., 2024). Kondisi ini menjadikan deteksi objek kecil pada citra UAV sebagai salah satu tantangan terbuka paling krusial dalam riset visi komputer mutakhir.
+  </p>
+
+  <h2>a.2. Tinjauan Kritis Makalah Rujukan Utama (YOLOv10, NeurIPS 2024)</h2>
+  <p>
+    Dalam paradigma deteksi objek <em>real-time</em>, keluarga arsitektur <strong>YOLO (<em>You Only Look Once</em>)</strong> secara konsisten mendominasi karena keseimbangan unggul antara akurasi dan kecepatan komputasi dibandingkan detektor dua tahap (<em>two-stage</em> seperti Faster R-CNN) maupun detektor berbasis <em>Transformer</em> murni. Namun, sebagaimana diidentifikasi dalam makalah rujukan utama Tugas 2 berjudul <strong><em>"YOLOv10: Real-Time End-to-End Object Detection"</em></strong> oleh Ao Wang, Hui Chen, Lihao Liu, Kai Chen, Zijia Lin, Jungong Han, dan Guiguang Ding (NeurIPS 2024, arXiv:2405.14458v2), generasi YOLO terdahulu (seperti YOLOv5 hingga YOLOv8 dan YOLOv9) masih menyimpan dua kelemahan struktural yang membatasi batas efisiensi-akurasi (<em>accuracy-latency frontier</em>).
+  </p>
+  <p>
+    <strong>Pertama</strong>, pada tahap pasca-pemrosesan, YOLO tradisional bergantung pada mekanisme penugasan label <em>one-to-many</em> (misalnya <em>Task-Aligned Learning</em> / TAL) selama pelatihan sehingga satu objek <em>ground-truth</em> dicocokkan dengan banyak kandidat prediksi positif. Konsekuensinya, pada saat inferensi model wajib menjalankan algoritma <strong>Non-Maximum Suppression (NMS)</strong> untuk menyaring kotak prediksi duplikat. Proses NMS tidak bersifat <em>end-to-end</em>, sensitif terhadap ambang batas hiperparameter (<em>IoU threshold</em>), serta menyumbang latensi tambahan yang signifikan—misalnya pada YOLOv8-S, waktu proses maju (<em>forward latency</em>) hanya 2,33 ms, tetapi total latensi <em>end-to-end</em> membengkak menjadi 7,07 ms akibat NMS (Wang et al., 2024). Untuk mengatasinya, YOLOv10 memperkenalkan <strong>Consistent Dual Assignments</strong>, yakni melatih kepala <em>one-to-many</em> dan kepala <em>one-to-one</em> secara paralel dengan metrik pencocokan seragam:
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      <i>m</i>(&alpha;, &beta;) = <i>s</i> &middot; <i>p</i><sup>&alpha;</sup> &middot; IoU(<i>b&#770;</i>, <i>b</i>)<sup>&beta;</sup>
+    </div>
+    <div class="eq-num">(1)</div>
+  </div>
+
+  <p>
+    dengan <i>s</i> adalah prior spasial (apakah pusat <em>anchor</em> berada di dalam <em>ground-truth</em>), <i>p</i> adalah skor klasifikasi, dan <i>b&#770;, b</i> berturut-turut adalah kotak prediksi dan target. Dengan menyamakan rasio hiperparameter <i>&alpha;<sub>o2o</sub> = r &middot; &alpha;<sub>o2m</sub></i> dan <i>&beta;<sub>o2o</sub> = r &middot; &beta;<sub>o2m</sub></i> (default <i>r</i> = 1, <i>&alpha;<sub>o2m</sub></i> = 0,5, <i>&beta;<sub>o2m</sub></i> = 6,0), jarak supervisi 1-Wasserstein antara kedua kepala diminimalkan sehingga kepala <em>one-to-many</em> dapat dibuang sepenuhnya saat inferensi tanpa menurunkan kualitas deteksi.
+  </p>
+  <p>
+    <strong>Kedua</strong>, pada aspek arsitektur jaringan, Wang et al. (2024) merumuskan strategi <strong><em>Holistic Efficiency-Accuracy Driven Model Design</em></strong> yang mencakup: (a) <em>Lightweight Classification Head</em> berbasis dua konvolusi <em>depthwise separable</em> 3×3 dan satu konvolusi 1×1, didasari temuan bahwa galat regresi jauh lebih dominan terhadap penurunan AP dibandingkan galat klasifikasi (pada YOLOv10-S, menghilangkan galat regresi menghasilkan AP<sup>val</sup><sub>w/o r</sub> = 64,5% dibanding AP<sup>val</sup><sub>w/o c</sub> = 59,9%); (b) <em>Spatial-Channel Decoupled Downsampling</em> (SCDown) yang memisahkan peningkatan kanal via <em>pointwise conv</em> sebelum reduksi spasial via <em>depthwise conv</em> sehingga kompleksitas turun dari <i>O</i>(4,5<i>HWC</i><sup>2</sup>) menjadi <i>O</i>(2<i>HWC</i><sup>2</sup> + 4,5<i>HWC</i>) sekaligus menaikkan AP sebesar +0,7%; (c) <em>Rank-Guided Block Design</em> memakai <em>Compact Inverted Block</em> (CIB) pada tahap-tahap ber-<em>intrinsic rank</em> rendah (redundan); serta (d) peningkatan akurasi melalui <em>Large-Kernel Depthwise Convolution</em> 7×7 dengan reparameterisasi struktural untuk model skala kecil (N/S) dan modul <em>Partial Self-Attention</em> (PSA) pada Stage 4. Hasilnya, pada benchmark MS COCO, <strong>YOLOv10-S</strong> mencapai 46,3% AP dengan latensi hanya 2,49 ms (1,8× lebih cepat daripada RT-DETR-R18 dengan jumlah parameter dan FLOPs 2,8× lebih kecil), sementara <strong>YOLOv10-B</strong> memangkas latensi 46% dan parameter 25% dibandingkan YOLOv9-C pada akurasi setara (52,5% AP).
+  </p>
+
+  <div class="figure-box">
+    <img src="assets/fig1_benchmark_tradeoff.png" alt="Grafik Benchmark Trade-off YOLOv10 dan Celah Efisiensi VisDrone" />
+    <div class="figure-caption">
+      <strong>Gambar 1.</strong> (a) Kurva perbandingan latensi <em>end-to-end</em> terhadap COCO AP@0.5:0.95 (TensorRT FP16 pada GPU T4) yang menunjukkan keunggulan efisiensi YOLOv10 (Wang et al., 2024) dan YOLOv12 (Tian et al., 2025) dibanding YOLOv8 dan RT-DETR. (b) Kesenjangan efisiensi komputasi pada citra UAV VisDrone <em>test-dev</em> (Nayeem et al., 2026): penyisipan cabang P2 secara naif menggandakan GFLOPs namun menghasilkan AP lebih rendah dibanding peningkatan resolusi input pada GFLOPs yang setara.
+    </div>
+  </div>
+
+  <h2>a.3. Kesenjangan Ilmiah (<em>Research Gap</em>) &amp; Sintesis Literatur Pendukung 2024–2026</h2>
+  <p>
+    Meskipun YOLOv10 menetapkan standar baru pada deteksi objek umum (MS COCO), sejumlah studi terbaru dalam rentang 2024–2026 mengungkap bahwa keunggulan tersebut tidak serta-merta tertransfer ke skenario <em>UAV small object detection</em>. Berdasarkan penelaahan mendalam terhadap literatur pendukung terkini, teridentifikasi lima kesenjangan ilmiah utama yang melandasi penelitian ini:
+  </p>
+  <ol>
+    <li>
+      <strong>Kesenjangan Resolusi Grid &amp; Cakupan Anchor (<em>Anchor Coverage Gap</em>):</strong> Arsitektur bawaan YOLOv10 hanya memprediksi pada tiga tingkat piramida fitur, yakni P3 (stride 8), P4 (stride 16), dan P5 (stride 32). Pada dataset drone VisDrone-DET2019 (Du et al., 2019), analisis empiris Nayeem et al. (2026) terhadap 343.204 kotak anotasi latih membuktikan bahwa <strong>60,5%</strong> objek memiliki luas &lt;32<sup>2</sup> piksel dan <strong>26,0%</strong> bahkan &lt;16<sup>2</sup> piksel; setelah citra diubah ukurannya ke input standar 640×640 piksel, ukuran median kotak hanya <strong>10,7 × 11,4 piksel</strong>—lebih kecil daripada satu sel grid pada kepala terbaik P3 (8×8 piksel). Akibatnya, di bawah aturan pusat (<em>center rule</em>) <em>Task-Aligned Assignment</em>, sebanyak <strong>16,6%</strong> kotak target tidak melingkupi satu pun titik pusat <em>anchor</em> P3–P5 (angka ini turun drastis menjadi <strong>3,4%</strong> ketika tingkat stride-4 / P2 ditambahkan).
+    </li>
+    <li>
+      <strong>Jebakan Komposabilitas &amp; Inkompatibilitas Bobot Pretrained:</strong> Banyak penelitian terdahulu menggabungkan berbagai modul modifikasi ke dalam YOLO secara terpisah dengan asumsi bahwa peningkatan parsial akan terakumulasi. Namun, studi stres-uji oleh Nayeem et al. (2026) terhadap varian LAF-YOLOv10 membuktikan bahwa mengganti blok tulang punggung C2f dengan <em>Partial Convolution</em> (PC-C2f) sekaligus menukar kepala P5 dengan P2 justru meruntuhkan mAP@0.5 validasi VisDrone sebesar <strong>−7,8 poin</strong> (24,0% vs 31,8% pada YOLOv10n standar). Akar masalahnya adalah terputusnya pemetaan bobot <em>pretrained</em> COCO (hanya 73 dari 150 tensor tulang punggung yang dapat ditransfer) serta penalti interaksi negatif antara P2 dan hilangnya konteks skala besar P5. Lebih lanjut, penempelan cabang P2-Graft secara naif pada resolusi 640 px memang menaikkan <em>test-dev</em> AP sebesar +1,68 (dari 14,09% ke 15,77%), tetapi menggandakan GFLOPs (6,6 &rarr; 13,7 GFLOPs) dan menyusut menjadi +0,58 AP pada 896 px serta −0,13 AP pada 1280 px (Gambar 1b).
+    </li>
+    <li>
+      <strong>Degradasi Informasi Frekuensi Tinggi &amp; Redundansi Latar Belakang:</strong> Si et al. (2026) dalam makalah <em>FRFDet</em> menunjukkan bahwa operasi <em>downsampling</em> asimetris konvensional (<em>strided convolution</em> dan interpolasi bilinear) memicu <em>information sparsity</em> pada objek &lt;32×32 piksel sekaligus memperparah redundansi fitur latar belakang. Selain itu, strategi fusi fitur tetap (konkatenasi atau penjumlahan sederhana) mengabaikan interaksi terhadap kapasitas model: perkalian antar-grup (<em>element-wise multiplication</em>) efektif memodelkan relasi non-linear pada model kompak, tetapi memicu belitan kuadratik (<em>O</em>(<i>C</i><sub>in</sub><sup>2</sup>)) yang memperkuat derau latar belakang pada model berkanal lebar.
+    </li>
+    <li>
+      <strong>Keterbatasan Jangkauan Konteks Lokal Tanpa Atensi Efisien:</strong> Pada YOLOv10, modul <em>Partial Self-Attention</em> (PSA) hanya diletakkan di akhir Stage 4 (stride 32). Padahal, pada objek kecil yang tersebar di latar belakang padat, pembedaan objek dari <em>background clutter</em> memerlukan agregasi konteks spasial berjangkauan luas pada level fitur menengah tanpa menimbulkan kompleksitas kuadratik <i>O</i>(<i>n</i><sup>2</sup>) atau overhead akses memori HBM. Untuk itu, mekanisme <strong>Area Attention (A<sup>2</sup>)</strong> yang diperkenalkan pada <strong>YOLOv12</strong> (Tian et al., 2025) menawarkan pemotongan kompleksitas atensi dari 2<i>n</i><sup>2</sup><i>hd</i> menjadi &frac12;<i>n</i><sup>2</sup><i>hd</i> cukup dengan partisi segmen <i>l</i> = 4 berbasis operasi <em>reshape</em> sederhana.
+    </li>
+    <li>
+      <strong>Diskontinuitas Metrik IoU dan Kelemahan Regresi pada Objek Sangat Kecil:</strong> Wang et al. (2024) sendiri mencatat masih adanya celah 1,0% AP antara cabang <em>one-to-one</em> dan <em>one-to-many</em> pada model kompak YOLOv10-N akibat kesamaan fitur kosinus antar-titik <em>anchor</em> yang tinggi serta dominasi galat regresi. Pada objek berukuran 10×10 piksel di citra drone, pergeseran posisi prediksi sejauh 1–2 piksel menyebabkan penurunan drastis IoU, dan pergeseran &ge;10 piksel langsung menghasilkan IoU = 0 sehingga gradien lokalisasi hilang total. Penggunaan <strong>Normalized Gaussian Wasserstein Distance (NWD)</strong> (Wang et al., 2021) baik pada fungsi pencocokan label maupun fungsi kerugian regresi berpotensi memulihkan kontinuitas gradien dan mengurangi galat lokalisasi tanpa menambah biaya inferensi sama sekali.
+    </li>
+  </ol>
+
+  <div class="table-caption">Tabel 1. Pemetaan Kritis Penelitian Terdahulu sebagai Landasan Pengembangan UE-YOLOv10</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:20%;">Referensi &amp; Tahun</th>
+        <th style="width:25%;">Kontribusi Utama</th>
+        <th style="width:28%;">Keterbatasan / Celah pada Citra UAV</th>
+        <th style="width:27%;">Implikasi ke Usulan Penelitian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td><strong>YOLOv10</strong><br/>Wang et al. (NeurIPS 2024)<br/><span class="badge">Rujukan Utama</span></td>
+        <td>Consistent Dual Assignments (NMS-free), SCDown, CIB, Large-Kernel 7×7, PSA.</td>
+        <td>Hanya memakai head P3–P5 (16,6% objek VisDrone tanpa pusat anchor); IoU sensitif pada objek tiny; celah 1,0% AP pada skala N.</td>
+        <td>Dijadikan arsitektur dasar (<em>baseline</em>) dengan mempertahankan jalur NMS-free dan bobot pretrained COCO.</td>
+      </tr>
+      <tr>
+        <td><strong>YOLOv12</strong><br/>Tian et al. (arXiv 2025)</td>
+        <td>Area Attention (A<sup>2</sup>, l=4) menekan kompleksitas atensi 4×; R-ELAN stabil.</td>
+        <td>Masih memakai pipeline NMS tradisional pada rilis dasar &amp; belum dioptimalkan khusus untuk stride-4 objek udara &lt;16 px.</td>
+        <td>Mengadopsi modul Area Attention (A<sup>2</sup>) pada Neck P4/P5 untuk menekan <em>background clutter</em> secara ringan.</td>
+      </tr>
+      <tr>
+        <td><strong>P2-Graft Study</strong><br/>Nayeem et al. (arXiv 2026)</td>
+        <td>Analisis empiris P2 warm-start vs random init &amp; kesetaraan GFLOPs pada VisDrone.</td>
+        <td>P2-Graft murni menggandakan FLOPs (6,6&rarr;13,7G) sehingga kalah dari input 896 px pada GFLOPs setara.</td>
+        <td>Menerapkan <em>Warm-Start</em> P2 terkompresi + <em>Detail Injection</em> agar tambahan GFLOPs tetap minimal.</td>
+      </tr>
+      <tr>
+        <td><strong>FRFDet</strong><br/>Si et al. (arXiv 2026)</td>
+        <td>Inverse Bidirectional Sampling (IBS) &amp; Scale-Feature Relationship Cross-Fusion (SFRCF).</td>
+        <td>Dibangun di atas arsitektur YOLO11 ber-NMS; belum mengeksplorasi sinergi dengan <em>Consistent Dual Assignments</em>.</td>
+        <td>Mengintegrasikan IBS pada transisi awal &amp; SACF (multiplikatif untuk N/S, aditif untuk M/L) pada Neck.</td>
+      </tr>
+      <tr>
+        <td><strong>NWD &amp; RFLA</strong><br/>Wang et al. (2021); Xu et al. (2022)</td>
+        <td>Pemodelan BBox sebagai Gaussian 2D (Wasserstein) agar invarian terhadap pergeseran sub-piksel.</td>
+        <td>Evaluasi awal pada detektor anchor-based dua tahap (Faster R-CNN), belum diintegrasikan pada metric TAL ganda YOLOv10.</td>
+        <td>Merumuskan <em>NWD-Aware Matching Metric</em> &amp; <em>Hybrid NWD-CIoU Loss</em> pada kedua kepala YOLOv10.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================================== -->
+  <!-- B. PERUMUSAN MASALAH                                                 -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>b. PERUMUSAN MASALAH</span>
+    <span class="sec-tag">BAGIAN B</span>
+  </div>
+
+  <p>
+    Berdasarkan uraian latar belakang dan identifikasi kesenjangan ilmiah pada makalah rujukan utama YOLOv10 serta studi pendukung tahun 2024–2026, permasalahan pokok dalam penelitian ini dirumuskan ke dalam empat pertanyaan penelitian (<em>Research Questions</em>) yang terukur:
+  </p>
+
+  <div class="callout blue">
+    <div class="callout-title">Pertanyaan Penelitian (Research Questions)</div>
+    <ol style="margin-bottom:0;">
+      <li><strong>RQ1 (Preservasi Detail &amp; Integrasi Stride-4 Tanpa Penalti Bobot Pretrained):</strong> Bagaimana merancang integrasi mekanisme <em>detail-preserving sampling</em> (IBS) dan cabang resolusi tinggi stride-4 (P2) berbasis <em>warm-start</em> dan <em>detail injection</em> pada arsitektur YOLOv10 tanpa merusak pemetaan bobot <em>pretrained</em> COCO serta tetap mempertahankan keunggulan kurva akurasi-komputasi (<em>Pareto efficiency</em>) pada anggaran GFLOPs yang setara terhadap peningkatan resolusi input?</li>
+      <li><strong>RQ2 (Reduksi Background Clutter &amp; Fusi Fitur Adaptif Terhadap Kapasitas Model):</strong> Bagaimana mengombinasikan <em>Scale-Aware Cross-Fusion</em> (SACF) dan <em>Area Attention</em> (A<sup>2</sup>) pada struktur Neck YOLOv10 agar mampu menekan redundansi latar belakang citra drone sekaligus menjaga stabilitas interaksi fitur pada variasi skala model (varian Nano dan Small)?</li>
+      <li><strong>RQ3 (Kontinuitas Gradien &amp; Penugasan Label Ganda untuk Objek Sangat Kecil):</strong> Bagaimana memformulasikan metrik pencocokan konsisten berbasis <em>Normalized Wasserstein Distance</em> (NWD) dan fungsi kerugian hibrida (CIoU + NWD + DFL) pada rezim <em>Consistent Dual Assignments</em> YOLOv10 untuk mengatasi hilangnya gradien pada objek berukuran &lt;16×16 piksel dan menekan celah akurasi kepala <em>one-to-one</em> tanpa memerlukan NMS saat inferensi?</li>
+      <li><strong>RQ4 (Ketangguhan Lintas-Domain &amp; Dekomposisi Galat):</strong> Sejauh mana arsitektur usulan <strong>UE-YOLOv10</strong> mampu mengungguli detektor <em>state-of-the-art</em> dalam akurasi deteksi objek kecil (AP<sub>S</sub>, AP<sub>50</sub>, AP<sub>50:95</sub>), menurunkan kategori galat lokalisasi dan <em>missed detection</em> pada analisis TIDE, serta mempertahankan performa generalisasi secara <em>zero-shot</em> maupun <em>fine-tuned</em> pada kondisi lalu lintas padat (UAVDT) dan degradasi kabut (HazyDet) pada kecepatan <em>real-time</em>?</li>
+    </ol>
+  </div>
+
+  <h3>Batasan Masalah (<em>Scope and Delimitations</em>)</h3>
+  <ul>
+    <li>Fokus utama penelitian adalah tugas <strong>2D Object Detection</strong> pada citra RGB tangkapan kamera UAV (bukan pelacakan multi-objek lintas frame secara eksplisit ataupun segmentasi instans berbasis masker piksel).</li>
+    <li>Arsitektur inti difokuskan pada keluarga model ringan hingga menengah (<strong>UE-YOLOv10-N</strong> dan <strong>UE-YOLOv10-S</strong>) yang relevan untuk implementasi perangkat komputasi terbatas (<em>edge/onboard UAV GPU</em>), dengan evaluasi latensi terukur dalam format FP16 TensorRT dan ONNX.</li>
+    <li>Penilaian kinerja dilakukan menggunakan metrik standar COCO API, uji signifikansi statistik <em>paired bootstrap resampling</em> multi-seed, serta dekomposisi kesalahan TIDE tanpa melakukan <em>cherry-picking</em> checkpoint validasi terhadap data uji.</li>
+  </ul>
+
+  <!-- ===================================================================== -->
+  <!-- C. TUJUAN PENELITIAN                                                  -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>c. TUJUAN PENELITIAN</span>
+    <span class="sec-tag">BAGIAN C</span>
+  </div>
+
+  <p>
+    Secara umum, penelitian ini bertujuan untuk merancang, mengimplementasikan, dan memvalidasi secara empiris arsitektur detektor objek <em>real-time end-to-end</em> (<em>NMS-free</em>) bernama <strong>UE-YOLOv10</strong> yang mampu mengatasi degradasi akurasi deteksi objek kecil pada citra drone secara efisien tanpa melanggar kendala anggaran komputasi. Secara khusus, tujuan penelitian ini dirinci sebagai berikut:
+  </p>
+
+  <ol>
+    <li>
+      <strong>Mengembangkan Mekanisme Preservasi Fitur &amp; Cabang P2 Efisien (Menjawab RQ1):</strong> Mengintegrasikan modul <em>Inverse Bidirectional Sampling</em> (IBS) pada transisi awal <em>backbone</em> dan cabang P2 berbasis <em>warm-start</em> berkanal ramping (disertai jalur <em>detail injection</em> ke P3) yang memastikan 100% tensor bobot <em>pretrained</em> tulang punggung YOLOv10 tetap dapat dimuat, sekaligus meningkatkan cakupan pusat <em>anchor</em> pada objek kecil dengan tambahan biaya komputasi kurang dari 35% dari varian P2-Graft konvensional.
+    </li>
+    <li>
+      <strong>Mengoptimalkan Fusi Multi-Skala &amp; Reduksi Derau Latar Belakang (Menjawab RQ2):</strong> Merancang modul <em>Scale-Aware Cross-Fusion</em> (SACF) yang dipadukan dengan <em>Area Attention</em> (A<sup>2</sup>, <i>l</i> = 4) pada Neck untuk menekan respons <em>background clutter</em> di area latar non-objek (&gt;92% area citra UAV) tanpa menimbulkan <em>quadratic entanglement</em>.
+    </li>
+    <li>
+      <strong>Merumuskan Penugasan Label &amp; Fungsi Kerugian Berbasis NWD-IoU (Menjawab RQ3):</strong> Mengimplementasikan metrik pencocokan hibrida <i>m</i><sub>NWD</sub>(&alpha;, &beta;, &gamma;) dan fungsi kerugian regresi hibrida (L<sub>CIoU</sub> + L<sub>NWD</sub> + L<sub>DFL</sub>) ke dalam kerangka <em>Consistent Dual Assignments</em> YOLOv10 untuk menurunkan rasio objek terlewat (<em>missed detections</em>) pada target &lt;16×16 piksel sambil menjaga inferensi murni satu tahap tanpa NMS.
+    </li>
+    <li>
+      <strong>Memvalidasi Performa SOTA, Kesetaraan Komputasi, dan Generalisasi Lintas-Domain (Menjawab RQ4):</strong> Membuktikan secara kuantitatif peningkatan nilai AP<sub>50:95</sub>, AP<sub>50</sub>, dan AP<sub>S</sub> dibandingkan baseline YOLOv10, YOLOv12, RT-DETR, FBRT-YOLO, dan FRFDet pada dataset VisDrone-DET2019, UAVDT, serta HazyDet melalui pengujian <em>multi-seed</em>, kurva <em>equal-compute</em>, analisis TIDE, dan pengukuran latensi inferensi <em>real-time</em> (&ge;60 FPS pada GPU kelas desktop/T4).
+    </li>
+  </ol>
+
+  <h3>Kontribusi Ilmiah dan Dampak Praktis yang Diharapkan</h3>
+  <p>
+    Secara teoretis, penelitian ini diharapkan berkontribusi dalam memetakan batas komposabilitas arsitektur detektor <em>NMS-free</em> pada domain objek sangat kecil—membuktikan bahwa penambahan tingkat fitur stride-4 harus diiringi mekanisme preservasi bobot <em>pretrained</em>, kompresi kanal selektif, dan penyesuaian metrik pencocokan NWD-IoU agar tidak memicu penalti interaksi negatif. Secara praktis, model <strong>UE-YOLOv10</strong> yang dihasilkan dapat langsung diimplementasikan pada sistem pemantauan lalu lintas udara berbasis UAV, inspeksi infrastruktur, maupun pemetaan pertanian presisi dengan latensi rendah tanpa ketergantungan pada modul NMS.
+  </p>
+
+  <div class="table-caption">Tabel 2. Matriks Target Indikator Keberhasilan Penelitian</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:24%;">Aspek Evaluasi</th>
+        <th style="width:26%;">Baseline Rujukan (YOLOv10-N / S)</th>
+        <th style="width:28%;">Target Kinerja UE-YOLOv10</th>
+        <th style="width:22%;">Metode Verifikasi</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Integritas Bobot Pretrained</strong></td>
+        <td>100% (150/150 tensor <em>backbone</em>)</td>
+        <td>100% tensor <em>backbone</em> P3–P5 termuat utuh + P2 <em>warm-start</em> dari P3</td>
+        <td>Inspeksi <em>state_dict</em> &amp; uji selisih output awal = 0</td>
+      </tr>
+      <tr>
+        <td><strong>Akurasi VisDrone <em>test-dev</em> (640 px)</strong></td>
+        <td>14,09% AP (N) / 17,46% AP (S)</td>
+        <td>Kenaikan &ge; +2,5% AP pada skala N &amp; S (atau &ge; +3,0% AP<sub>S</sub>)</td>
+        <td>COCOeval multi-seed (3 seed) + 200× bootstrap</td>
+      </tr>
+      <tr>
+        <td><strong>Efisiensi <em>Equal-Compute</em></strong></td>
+        <td>13,0 GFLOPs @896 px = 18,16% AP</td>
+        <td>Mengungguli atau menyamai AP baseline pada GFLOPs setara (~10–13 GFLOPs)</td>
+        <td>Kurva Pareto GFLOPs vs AP (640, 896, 1280 px)</td>
+      </tr>
+      <tr>
+        <td><strong>Kecepatan Inferensi <em>End-to-End</em></strong></td>
+        <td>&sim;1,84 ms (N) / 2,49 ms (S) di T4 COCO</td>
+        <td>Inferensi <em>NMS-free</em> &lt; 4,5 ms (&gt;200 FPS di RTX 4090 / &ge;80 FPS di T4 FP16)</td>
+        <td>Benchmark TensorRT FP16 batch=1 (1.000 warmup)</td>
+      </tr>
+      <tr>
+        <td><strong>Generalisasi Lintas-Domain</strong></td>
+        <td>Evaluasi terisolasi 1 dataset</td>
+        <td>Peningkatan konsisten pada UAVDT dan HazyDet/RDDTS dibanding baseline</td>
+        <td>Uji <em>zero-shot</em> &amp; <em>fine-tuning</em> lintas-skenario</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===================================================================== -->
+  <!-- D. LANGKAH-LANGKAH PENELITIAN                                         -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>d. LANGKAH-LANGKAH PENELITIAN</span>
+    <span class="sec-tag">BAGIAN D</span>
+  </div>
+
+  <p>
+    Untuk menjamin reproduksibilitas ilmiah dan menghindari ketidakkonsistenan protokol pelatihan yang sering dijumpai pada literatur deteksi drone, penelitian ini dilaksanakan dalam <strong>enam fase berurutan dengan siklus umpan balik ablasi</strong> sebagaimana diilustrasikan pada Gambar 2.
+  </p>
+
+  <div class="figure-box">
+    <img src="assets/fig2_methodology_flowchart.png" alt="Diagram Alir Langkah-Langkah Penelitian 6 Fase" />
+    <div class="figure-caption">
+      <strong>Gambar 2.</strong> Diagram alir metodologi penelitian yang terdiri atas enam fase terstruktur beserta jalur iterasi umpan balik apabila uji ablasi pada Fase 5 menemukan penalti interaksi negatif antar-komponen.
+    </div>
+  </div>
+
+  <h3>Rincian Operasional Setiap Fase</h3>
+  <ol>
+    <li>
+      <strong>Fase 1 — Studi Literatur &amp; Pemetaan Celah Arsitektural (Minggu 1–2):</strong> Mengkaji secara mendalam kode sumber resmi YOLOv10 (<code>THU-MIG/yolov10</code>) serta literatur pendukung 2024–2026 (YOLOv12, FRFDet, P2-Graft, FBRT-YOLO, RemDet, dan NWD). Memetakan distribusi dimensi tensor pada tiap tahap P2–P5 untuk memastikan titik penyisipan modul baru tidak merusak kompatibilitas bobot <em>pretrained</em>.
+    </li>
+    <li>
+      <strong>Fase 2 — Akuisisi, Verifikasi, dan Kurasi Dataset (Minggu 3–4):</strong> Mengunduh dataset resmi VisDrone-DET2019, UAVDT, dan HazyDet. Melakukan konversi anotasi ke format standar YOLO dan COCO JSON, memfilter wilayah abaian (<code>ignored regions</code>) agar tidak dihitung sebagai objek maupun penalti latar belakang, melakukan audit statistik ukuran kotak dan ketidakseimbangan kelas, serta mengunci pemisahan data (<code>test-dev</code> diisolasi ketat hanya untuk evaluasi akhir).
+    </li>
+    <li>
+      <strong>Fase 3 — Perancangan &amp; Implementasi Modul UE-YOLOv10 (Minggu 5–8):</strong> Mengimplementasikan empat komponen inti di atas PyTorch &amp; Ultralytics framework: (a) blok <em>IBS-Stem</em> untuk <em>downsampling</em> simetris awal; (b) modul <em>Warm-Start P2-Graft / Detail-Injection</em> + <em>SACF</em> pada Neck; (c) blok <em>Area Attention (A<sup>2</sup>)</em> pada P4/P5; dan (d) modifikasi kelas <code>v10DetectLoss</code> serta <code>TaskAlignedAssigner</code> untuk mendukung metrik hibrida NWD-IoU pada cabang <em>one-to-many</em> dan <em>one-to-one</em>. Melakukan uji unit (<em>unit testing</em>) atas dimensi tensor dan memverifikasi kesamaan output awal P3–P5 sebelum pelatihan.
+    </li>
+    <li>
+      <strong>Fase 4 — Pelatihan Terkendali Multi-Seed &amp; Penyetelan Hiperparameter (Minggu 9–11):</strong> Menjalankan pelatihan dengan resep seragam (SGD, lr awal 0,01 dengan peluruhan linier, momentum 0,937, <em>weight decay</em> 5×10<sup>−4</sup>, 3 epoch <em>warm-up</em>, EMA, mixed precision AMP FP16, dan menonaktifkan augmentasi Mosaic pada 10 epoch terakhir). Setiap konfigurasi inti dilatih pada <strong>3 random seed (42, 123, 256)</strong> pada resolusi 640×640, serta uji resolusi 896×896 dan 1280×1280 untuk analisis kesetaraan komputasi.
+    </li>
+    <li>
+      <strong>Fase 5 — Evaluasi Komprehensif, Uji Ablasi Interaksi, &amp; Analisis TIDE (Minggu 12–14):</strong> Mengevaluasi bobot akhir tanpa memilih <em>checkpoint</em> secara bias; membandingkan hasil terhadap baseline &amp; detektor SOTA; menjalankan studi ablasi aditif serta interaksi berpasangan untuk membuktikan bahwa keempat modul saling bersinergi positif; menghitung selang kepercayaan melalui 200 kali <em>paired bootstrap resampling</em>; serta membedah 6 tipe kesalahan deteksi menggunakan toolbox TIDE. Jika ditemukan interaksi negatif, dilakukan iterasi penyempurnaan pada Fase 3.
+    </li>
+    <li>
+      <strong>Fase 6 — Uji Generalisasi Lintas-Domain, Benchmark Latensi Deployment, &amp; Penyusunan Laporan (Minggu 15–16):</strong> Menguji model terlatih pada skenario lalu lintas padat (UAVDT) dan kabut atmosferik (HazyDet/RDDTS), mengonversi model ke TensorRT FP16 serta ONNX untuk mengukur latensi riil <em>batch=1</em> tanpa NMS, menghasilkan visualisasi peta aktivasi fitur (<em>feature heatmap</em>), dan menyusun laporan akhir penelitian beserta repositori kode yang dapat direproduksi.
+    </li>
+  </ol>
+
+  <div class="table-caption">Tabel 3. Rencana Jadwal Pelaksanaan Penelitian (16 Minggu) dan Spesifikasi Lingkungan Komputasi</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:34%;">Kegiatan Penelitian</th>
+        <th class="gantt-cell">M1</th><th class="gantt-cell">M2</th><th class="gantt-cell">M3</th><th class="gantt-cell">M4</th>
+        <th class="gantt-cell">M5</th><th class="gantt-cell">M6</th><th class="gantt-cell">M7</th><th class="gantt-cell">M8</th>
+        <th class="gantt-cell">M9</th><th class="gantt-cell">M10</th><th class="gantt-cell">M11</th><th class="gantt-cell">M12</th>
+        <th class="gantt-cell">M13</th><th class="gantt-cell">M14</th><th class="gantt-cell">M15</th><th class="gantt-cell">M16</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Fase 1: Studi Literatur &amp; Analisis Gap</td>
+        <td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+      </tr>
+      <tr>
+        <td>Fase 2: Akuisisi &amp; Kurasi Dataset UAV</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+      </tr>
+      <tr>
+        <td>Fase 3: Implementasi UE-YOLOv10</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+      </tr>
+      <tr>
+        <td>Fase 4: Pelatihan Multi-Seed &amp; Tuning</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+      </tr>
+      <tr>
+        <td>Fase 5: Evaluasi, Ablasi &amp; TIDE</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell gantt-on">■</td>
+        <td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+      </tr>
+      <tr>
+        <td>Fase 6: Lintas-Domain, TensorRT &amp; Laporan</td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell"></td>
+        <td class="gantt-cell"></td><td class="gantt-cell"></td><td class="gantt-cell gantt-on">■</td><td class="gantt-cell gantt-on">■</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <div class="callout-title">Spesifikasi Perangkat Keras &amp; Ekosistem Perangkat Lunak</div>
+    <p style="margin-bottom:0;">
+      <strong>Perangkat Keras:</strong> Workstation / Server GPU minimal NVIDIA RTX 4090 (24 GB VRAM) atau NVIDIA T4/L4 (16–24 GB VRAM) untuk pelatihan resolusi tinggi (640–1280 px) dan pengujian TensorRT FP16, RAM sistem &ge;32 GB, penyimpanan NVMe &ge;250 GB.<br />
+      <strong>Perangkat Lunak:</strong> Python 3.11+, PyTorch 2.x (CUDA 12.x), Ultralytics / repositori <code>THU-MIG/yolov10</code>, pustaka evaluasi <code>pycocotools</code>, <code>tidecv</code> (TIDE Error Toolbox), <code>tensorrt</code>, <code>onnxruntime-gpu</code>, serta <code>albumentations</code> untuk augmentasi citra udara.
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- E. PERANCANGAN METODE                                                 -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>e. PERANCANGAN METODE</span>
+    <span class="sec-tag">BAGIAN E</span>
+  </div>
+
+  <h2>e.1. Ikhtisar Arsitektur UE-YOLOv10 &amp; Strategi Preservasi Bobot Pretrained</h2>
+  <p>
+    Arsitektur yang diusulkan, <strong>UE-YOLOv10 (<em>UAV End-to-End YOLOv10</em>)</strong>, dirancang secara modular di atas kerangka kerja YOLOv10 (Wang et al., 2024) dengan prinsip utama <strong><em>Non-Destructive Pretrained Extension</em></strong>. Berkaca dari kegagalan komposabilitas yang diungkap oleh Nayeem et al. (2026)—di mana penggantian blok tulang punggung dengan <em>Partial Convolution</em> memutus 77 dari 150 tensor bobot <em>pretrained</em> COCO dan menurunkan akurasi secara drastis—UE-YOLOv10 mempertahankan struktur dasar blok C2f/CIB dan <em>Spatial-Channel Decoupled Downsampling</em> (SCDown) pada tingkat P3, P4, dan P5 agar seluruh bobot representasi visual dasar dari COCO tetap aktif dan kompatibel.
+  </p>
+  <p>
+    Pembaruan arsitektural difokuskan secara presisi pada empat titik kendala utama deteksi objek kecil UAV: (1) modul <em>Inverse Bidirectional Sampling</em> (IBS) pada gerbang reduksi spasial awal; (2) cabang P2 resolusi stride-4 berkonstruksi ringan dengan inisialisasi <em>warm-start</em> dan <em>Scale-Aware Cross-Fusion</em> (SACF); (3) injeksi modul <em>Area Attention</em> (A<sup>2</sup>) pada fitur piramida menengah-dalam untuk pemisahan target dari latar belakang padat; serta (4) pembaruan mekanisme pencocokan dan kerugian regresi berbasis <em>Normalized Wasserstein Distance</em> (NWD) yang beroperasi secara harmonis di dalam kedua kepala <em>Consistent Dual Assignments</em>. Arsitektur lengkap UE-YOLOv10 disajikan pada Gambar 3.
+  </p>
+
+  <div class="figure-box">
+    <img src="assets/fig3_architecture_ue_yolov10.png" alt="Arsitektur Lengkap UE-YOLOv10" />
+    <div class="figure-caption">
+      <strong>Gambar 3.</strong> Rancangan arsitektur lengkap <strong>UE-YOLOv10</strong> yang memadukan Backbone Pretrained CSP + IBS-Stem, Neck dengan Warm-Start P2-Graft, fusi adaptif SACF dan Area Attention (A<sup>2</sup>, <i>l</i> = 4), serta Consistent Dual Heads dengan metrik pencocokan dan kerugian hibrida NWD-IoU untuk inferensi <em>NMS-free</em>.
+    </div>
+  </div>
+
+  <h2>e.2. Detail-Preserving Symmetric Sampling (<em>IBS-Stem</em>)</h2>
+  <p>
+    Pada YOLOv10 standar, citra masukan <i>I</i> &isin; &#x211D;<sup>3&times;<i>H</i>&times;<i>W</i></sup> langsung melewati dua lapisan konvolusi 3×3 ber-stride 2 (Stem dan Stage B2) yang memperkecil dimensi menjadi <i>H</i>/4 &times; <i>W</i>/4. Bagi objek UAV yang pada resolusi 640×640 hanya berukuran 10×11 piksel, proses <em>strided downsampling</em> agresif ini mengaburkan tepi frekuensi tinggi dan menghasilkan fitur peta yang sangat jarang (<em>information sparsity</em>). Mengadaptasi formulasi <em>Inverse Bidirectional Sampling</em> (IBS) dari Si et al. (2026), UE-YOLOv10 mengganti mekanisme <em>downsampling</em> transisi awal menuju B2 serta <em>upsampling</em> di jalur atas Neck dengan transformasi simetris yang dapat dipelajari (<em>learnable</em>).
+  </p>
+  <p>
+    Diberikan peta fitur masukan <i>X<sub>i</sub></i> &isin; &#x211D;<sup><i>C</i><sub>in</sub>&times;<i>H<sub>i</sub></i>&times;<i>W<sub>i</sub></i></sup>, jalur <em>downsampling</em> IBS (IBS-D) terlebih dahulu menerapkan unit ekspansi-kompresi ringkas <i>F</i><sub>EC</sub> yang terdiri atas konvolusi <em>pointwise</em> 1×1 (ekspansi kanal) diikuti konvolusi <em>depthwise</em> 3×3 untuk memperkuat detail frekuensi tinggi lokal, lalu melakukan penataan ulang spasial terstruktur <i>T</i><sub>reorg</sub> (memecah blok spasial 2×2 ke dimensi kanal sebelum kompresi 1×1 sehingga tidak ada informasi piksel yang dibuang seperti pada stride-2 naif). Sebaliknya, jalur <em>upsampling</em> (IBS-U) menerapkan operasi invers simetris:
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      <i>F<sub>D</sub></i> = <i>T</i><sub>reorg</sub>(<i>F</i><sub>EC</sub>(<i>X<sub>i</sub></i>; &theta;<sub><i>S</i></sub>)) &nbsp;&nbsp;&nbsp;,&nbsp;&nbsp;&nbsp;
+      <i>F<sub>U</sub></i> = <i>F</i><sub>EC</sub>(<i>T</i><sub>reorg</sub><sup>&minus;1</sup>(<i>X<sub>i</sub></i>; &theta;<sub><i>S</i></sub>))
+    </div>
+    <div class="eq-num">(2)</div>
+  </div>
+
+  <p>
+    Simetri antara <i>F<sub>D</sub></i> dan <i>F<sub>U</sub></i> menjaga koherensi spasial antara fase pengkodean (<em>encoding</em>) pada <em>backbone</em> dan fase rekonstruksi (<em>decoding</em>) pada piramida fitur, sekaligus menjaga kompatibilitas dimensi kanal dengan tahap B3–B5 YOLOv10 sehingga bobot <em>pretrained</em> tahap B3–B5 tidak mengalami pergeseran bentuk tensor.
+  </p>
+
+  <h2>e.3. Warm-Start P2-FPN &amp; Scale-Aware Cross-Fusion (SACF)</h2>
+  <p>
+    Untuk menyematkan resolusi stride-4 (P2) tanpa mengorbankan rasio akurasi per GFLOPs seperti pada P2-Graft naif (13,7 GFLOPs di 640 px), UE-YOLOv10 menerapkan dua strategi komplementer:
+  </p>
+  <ol>
+    <li>
+      <strong>P2-Graft Berkanal Terkompresi dengan Inisialisasi <em>Warm-Start</em>:</strong> Mengikuti formulasi Nayeem et al. (2026), cabang P2 membaca fitur stride-4 tulang punggung <i>b</i><sub>2</sub> dan fitur teratas Neck P3 terlatih <i>p</i><sub>3</sub>, lalu menghitung:
+      <div class="equation-box">
+        <div class="eq-formula">
+          <i>p</i><sub>2</sub> = <i>G</i><sub>&phi;</sub>([Up<sub>2&times;</sub>(<i>p</i><sub>3</sub>), <i>b</i><sub>2</sub>]) &nbsp;&nbsp;,&nbsp;&nbsp;
+          <i>y</i><sub>2</sub> = <i>H</i><sub>&psi;</sub>(<i>p</i><sub>2</sub>)
+        </div>
+        <div class="eq-num">(3)</div>
+      </div>
+      dengan cabang baru ditempelkan pada indeks akhir daftar modul Neck dan Head sehingga nama parameter P3–P5 tidak berubah sama sekali. Seluruh bobot pada blok <i>G</i><sub>&phi;</sub> dan kepala <i>H</i><sub>&psi;</sub> yang berdimensi serasi diinisialisasi langsung dengan menyalin bobot <em>pretrained</em> P3 (<em>warm-start</em>, terbukti memberi keunggulan +0,66 hingga +0,92 AP dibanding inisialisasi acak pada 35 epoch awal). Berbeda dari P2-Graft naif, kanal proyeksi <i>p</i><sub>2</sub> dikompresi dengan rasio reduksi 0,5× sebelum masuk ke kepala deteksi guna memangkas lonjakan FLOPs pada grid resolusi tinggi 160×160, serta dibandingkan secara langsung dalam ablasi dengan skema <em>P2-Assisted Detail Injection</em> (menginjeksikan fitur stride-4 ke P3 hanya dengan +4% hingga +30% GFLOPs).
+    </li>
+    <li>
+      <strong>Scale-Aware Cross-Fusion (SACF):</strong> Pada titik penggabungan fitur lintas skala di Neck PANet (antara fitur berdekatan <i>X<sub>S<sub>i</sub></sub></i> dan <i>X</i><sub><i>S</i><sub><i>i</i>+1</sub></sub> yang telah diselaraskan dimensinya), setiap peta fitur dipecah menjadi grup kanal dan diproses melalui <code>PWConv(DWConv(X<sup>(j)</sup>))</code>. Selanjutnya, sesuai temuan teoretis Si et al. (2026), operator fusi dipilih secara adaptif terhadap skala kapasitas model:
+      <div class="equation-box">
+        <div class="eq-formula">
+          <i>F</i><sub>SACF</sub> =
+          <span style="display:inline-block; text-align:left; vertical-align:middle; margin-left:6px;">
+            (<i>W</i><sub>1</sub><sup><i>T</i></sup><i>x</i><sub>1</sub>) &#8857; (<i>W</i><sub>2</sub><sup><i>T</i></sup><i>x</i><sub>2</sub>) + &gamma;<sub>res</sub>(<i>x</i><sub>1</sub> + <i>x</i><sub>2</sub>), &nbsp; untuk model kompak (UE-YOLOv10-N / S)<br/>
+            <i>W</i><sub>1</sub><sup><i>T</i></sup><i>x</i><sub>1</sub> + <i>W</i><sub>2</sub><sup><i>T</i></sup><i>x</i><sub>2</sub>, &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; untuk model lebar (UE-YOLOv10-M / L)
+          </span>
+        </div>
+        <div class="eq-num">(4)</div>
+      </div>
+      Pada varian N dan S berkanal sempit, perkalian antar-grup (&#8857;) menciptakan ruang interaksi non-linear berorde <i>O</i>(<i>C</i><sub>in</sub><sup>2</sup>) yang mempertajam kontras objek kecil terhadap latar belakang kompleks; sedangkan pada varian lebar, formulasi aditif mencegah ledakan interaksi kuadratik yang berisiko memperkuat derau latar belakang.
+    </li>
+  </ol>
+
+  <h2>e.4. Integrasi <em>Area Attention</em> (A<sup>2</sup>) dan <em>Partial Self-Attention</em> (PSA)</h2>
+  <p>
+    Pada citra drone, detektor berbasis konvolusi lokal murni kerap menghasilkan <em>false positive</em> pada tekstur berulang seperti atap gedung, bayangan pohon, atau marka jalan. Sementara itu, mekanisme <em>Self-Attention</em> penuh memerlukan kompleksitas 2<i>n</i><sup>2</sup><i>hd</i> yang terlalu mahal untuk dijalankan pada fitur Neck resolusi menengah (P4 berukuran 40×40 = 1.600 token). Untuk itu, UE-YOLOv10 tetap mempertahankan blok <strong>PSA</strong> pada Stage 5 (stride 32, 20×20 token) sesuai desain asli YOLOv10, dan menambahkan modul <strong>Area Attention (A<sup>2</sup>)</strong> yang diadaptasi dari YOLOv12 (Tian et al., 2025) ke dalam blok agregasi Neck P4 dan P5.
+  </p>
+  <p>
+    Alih-alih mempartisi jendela secara eksplisit yang membebani akses memori GPU, <em>Area Attention</em> membagi peta fitur berdimensi (<i>H, W</i>) secara langsung melalui operasi <em>reshape</em> sederhana menjadi <i>l</i> = 4 segmen horizontal atau vertikal berukuran (<i>H/l, W</i>) atau (<i>H, W/l</i>). Langkah ini memangkas biaya komputasi atensi menjadi hanya &frac14;-nya:
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      Kompleksitas A<sup>2</sup> = <i>l</i> &middot; 2 <span style="font-size:1.3em;">(</span><span class="frac"><span class="num"><i>n</i></span><span class="den"><i>l</i></span></span><span style="font-size:1.3em;">)</span><sup>2</sup> <i>h d</i> =
+      <span class="frac"><span class="num">2</span><span class="den"><i>l</i></span></span> <i>n</i><sup>2</sup> <i>h d</i>
+      &nbsp;&nbsp;<span style="display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;font-size:0.82em;"><span style="margin-bottom:-4px;"><i>l</i> = 4</span><span style="font-size:1.4em;">&rarr;</span></span>&nbsp;&nbsp;
+      <span class="frac"><span class="num">1</span><span class="den">2</span></span> <i>n</i><sup>2</sup> <i>h d</i>
+    </div>
+    <div class="eq-num">(5)</div>
+  </div>
+
+  <p>
+    Guna meniadakan beban tambahan <em>positional encoding</em> yang memperlambat inferensi, modul A<sup>2</sup> dilengkapi konvolusi terpisah ber-kernel besar 7×7 (<em>Position Perceiver</em>) dan rasio MLP 1,2–2,0 berbasis operator <code>Conv2d + BatchNorm</code> yang sepenuhnya ramah akselerasi TensorRT FP16.
+  </p>
+
+  <h2>e.5. NWD-Aware Consistent Dual Assignments &amp; Hybrid Loss Function</h2>
+  <p>
+    Keunggulan fundamental YOLOv10 terletak pada penghapusan NMS melalui <em>Consistent Dual Assignments</em>. Namun, sebagaimana ditunjukkan pada Gambar 4b, penggunaan IoU murni di dalam metrik pencocokan <i>m</i>(&alpha;, &beta;) (Persamaan 1) maupun fungsi kerugian kotak (CIoU) sangat rapuh terhadap objek berukuran &lt;16×16 piksel karena pergeseran kecil langsung membuat irisan menjadi nol. Mengadaptasi pendekatan <strong>Normalized Gaussian Wasserstein Distance (NWD)</strong> (Wang et al., 2021), setiap <em>bounding box</em> horizontal <i>B</i> = (<i>c<sub>x</sub>, c<sub>y</sub>, w, h</i>) dimodelkan sebagai distribusi Gaussian 2D <i>&#x1D4A9;</i>(&mu;, &Sigma;) dengan pusat rata-rata &mu; = [<i>c<sub>x</sub>, c<sub>y</sub></i>]<sup><i>T</i></sup> dan matriks kovariansi diagonal &Sigma; = diag(<i>w</i><sup>2</sup>/4, <i>h</i><sup>2</sup>/4). Jarak Wasserstein kuadrat orde-2 antara kotak prediksi <i>a</i> dan target <i>b</i> dirumuskan dalam bentuk tertutup:
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      <i>W</i><sub>2</sub><sup>2</sup>(<i>&#x1D4A9;</i><sub><i>a</i></sub>, <i>&#x1D4A9;</i><sub><i>b</i></sub>) =
+      &#8214; ( [<i>c<sub>xa</sub>, c<sub>ya</sub>, w<sub>a</sub>/2, h<sub>a</sub>/2</i>]<sup><i>T</i></sup> &minus; [<i>c<sub>xb</sub>, c<sub>yb</sub>, w<sub>b</sub>/2, h<sub>b</sub>/2</i>]<sup><i>T</i></sup> ) &#8214;<sub>2</sub><sup>2</sup>
+    </div>
+    <div class="eq-num">(6)</div>
+  </div>
+
+  <p>
+    Nilai jarak tersebut kemudian dinormalisasi secara eksponensial menjadi metrik kemiripan skala 0 hingga 1 dengan konstanta dataset <i>C</i> (dikaset <i>C</i> = 12,8 sesuai skala median objek UAV):
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      NWD(<i>&#x1D4A9;</i><sub><i>a</i></sub>, <i>&#x1D4A9;</i><sub><i>b</i></sub>) = exp <span style="font-size:1.25em;">(</span> &minus;
+      <span class="frac"><span class="num">&radic;(<i>W</i><sub>2</sub><sup>2</sup>(<i>&#x1D4A9;</i><sub><i>a</i></sub>, <i>&#x1D4A9;</i><sub><i>b</i></sub>))</span><span class="den"><i>C</i></span></span>
+      <span style="font-size:1.25em;">)</span>
+    </div>
+    <div class="eq-num">(7)</div>
+  </div>
+
+  <p>
+    Keunggulan NWD adalah sifatnya yang tetap terdiferensiasi dan monoton halus meskipun kedua kotak tidak saling beririsan sama sekali (IoU = 0). Oleh karena itu, dalam UE-YOLOv10, metrik pencocokan konsisten pada kepala <em>one-to-many</em> dan <em>one-to-one</em> diperbarui menjadi <strong>NWD-Aware Consistent Matching Metric</strong>:
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      <i>m</i><sub>NWD</sub>(&alpha;, &beta;, &gamma;) = <i>s</i> &middot; <i>p</i><sup>&alpha;</sup> &middot;
+      <span style="font-size:1.25em;">(</span> &gamma; &middot; IoU(<i>b&#770;</i>, <i>b</i>) + (1 &minus; &gamma;) &middot; NWD(<i>b&#770;</i>, <i>b</i>) <span style="font-size:1.25em;">)</span><sup>&beta;</sup>
+    </div>
+    <div class="eq-num">(8)</div>
+  </div>
+
+  <p>
+    dengan &gamma; &isin; [0,5; 0,7] menyeimbangkan presisi tumpang-tindih objek sedang-besar dan toleransi pergeseran sub-piksel objek sangat kecil, sementara konsistensi antar-cabang tetap dijaga ketat (&alpha;<sub><i>o2o</i></sub> = &alpha;<sub><i>o2m</i></sub> = 0,5 dan &beta;<sub><i>o2o</i></sub> = &beta;<sub><i>o2m</i></sub> = 6,0). Selain itu, agar selangkah lebih tahan terhadap kasus kotak target lebih kecil dari sel grid, aturan prior spasial <i>s</i> mengadopsi <em>soft-center enlargement</em> untuk kotak bersisi &lt;16 px (sejalan dengan analisis Nayeem et al., 2026). Fungsi kerugian total selama pelatihan adalah gabungan kerugian kedua kepala:
+  </p>
+
+  <div class="equation-box">
+    <div class="eq-formula">
+      &#8466;<sub>total</sub> = &#8466;<sub><i>o2m</i></sub> + &#8466;<sub><i>o2o</i></sub> &nbsp;,&nbsp;&nbsp;
+      &#8466;<sub>branch</sub> = &lambda;<sub>cls</sub>&#8466;<sub>BCE</sub> + &lambda;<sub>box</sub><span style="font-size:1.25em;">(</span> &eta; &#8466;<sub>CIoU</sub> + (1 &minus; &eta;) (1 &minus; NWD) <span style="font-size:1.25em;">)</span> + &lambda;<sub>dfl</sub>&#8466;<sub>DFL</sub>
+    </div>
+    <div class="eq-num">(9)</div>
+  </div>
+
+  <p>
+    Pada saat inferensi, seluruh perhitungan <i>L</i><sub><i>o2m</i></sub>, kepala <em>one-to-many</em>, dan fungsi kerugian NWD tidak dieksekusi—hanya kepala ringan <em>one-to-one</em> yang mengeluarkan prediksi langsung secara <em>end-to-end</em> tanpa NMS.
+  </p>
+
+  <div class="table-caption">Tabel 4. Perbandingan Rancangan Arsitektural YOLOv10 Baseline terhadap UE-YOLOv10 Usulan</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:22%;">Komponen Pipeline</th>
+        <th style="width:36%;">YOLOv10 Baseline (Wang et al., 2024)</th>
+        <th style="width:42%;">UE-YOLOv10 Usulan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Downsampling Awal</strong></td>
+        <td>Konvolusi 3×3 stride-2 &amp; SCDown</td>
+        <td><strong>IBS-Stem</strong> simetris (ekspansi-kompresi + <em>reorg</em>) menjaga detail &lt;16 px</td>
+      </tr>
+      <tr>
+        <td><strong>Piramida Resolusi</strong></td>
+        <td>3 Level: P3 (S8), P4 (S16), P5 (S32)</td>
+        <td><strong>4 Level (P2–P5)</strong> dengan <strong>P2-Graft Warm-Start</strong> terkompresi / <em>Detail Injection</em></td>
+      </tr>
+      <tr>
+        <td><strong>Bobot Pretrained COCO</strong></td>
+        <td>Terkait pada P3–P5</td>
+        <td><strong>100% tensor backbone P3–P5 utuh</strong> + salinan P3 ke P2</td>
+      </tr>
+      <tr>
+        <td><strong>Fusi Fitur Neck</strong></td>
+        <td>PANet standar + konkatenasi tetap</td>
+        <td><strong>SACF</strong> (multiplikatif di N/S, aditif di M/L)</td>
+      </tr>
+      <tr>
+        <td><strong>Mekanisme Atensi</strong></td>
+        <td>PSA hanya di akhir Stage 4 (P5)</td>
+        <td>PSA di Stage 4 + <strong>Area Attention (A<sup>2</sup>, l=4)</strong> pada Neck P4 &amp; P5</td>
+      </tr>
+      <tr>
+        <td><strong>Label Matching &amp; Loss</strong></td>
+        <td>IoU murni pada <i>m</i>(&alpha;, &beta;) + CIoU + DFL</td>
+        <td><strong>Hybrid NWD-IoU</strong> pada <i>m</i><sub>NWD</sub>(&alpha;, &beta;, &gamma;) + L<sub>CIoU</sub> + L<sub>NWD</sub> + L<sub>DFL</sub></td>
+      </tr>
+      <tr>
+        <td><strong>Inferensi End-to-End</strong></td>
+        <td>One-to-one head (NMS-free)</td>
+        <td><strong>Tetap One-to-one head murni (NMS-free)</strong>, nol tambahan overhead pasca-proses</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="algo-box">
+<div class="algo-title">Algoritma 1: Alur Forward &amp; Pelatihan NWD-Aware Consistent Dual Assignments pada UE-YOLOv10</div>
+Input : Citra UAV X ∈ R^(B×3×H×W), Ground-Truth {b_gt, c_gt}, Bobot Pretrained θ_COCO
+Init  : Muat θ_COCO ke Backbone (B3-B5) &amp; Neck (P3-P5); Salin bobot P3 ke P2-Graft (Warm-Start)
+For epoch = 1 to E_max do:
+  1. [Backbone]  B2 ← IBS_Stem(X);  B3, B4, B5 ← CSP_SCD_CIB_PSA(B2)
+  2. [Neck FPN]  P5_n ← AreaAttn(CIB_LK(B5))
+                 P4_n ← AreaAttn(SACF(Up_IBS(P5_n), B4))
+                 P3_n ← SACF(Up_IBS(P4_n), B3)
+                 P2_n ← P2_Graft(Up_IBS(P3_n), B2)      # Stride-4 untuk objek sangat kecil
+                 {P2, P3, P4, P5} ← BottomUp_PAN(P2_n, P3_n, P4_n, P5_n)
+  3. [Dual Head] (p_o2m, b_o2m) ← Head_OneToMany({P2..P5})
+                 (p_o2o, b_o2o) ← Head_OneToOne({P2..P5})
+  4. [Matching]  Hitung m_o2m = s * p_o2m^0.5 * (γ*IoU + (1-γ)*NWD)^6.0  -> Pilih Top-k positif Ω
+                 Hitung m_o2o = s * p_o2o^0.5 * (γ*IoU + (1-γ)*NWD)^6.0  -> Pilih Top-1 positif i*
+  5. [Loss]      L_total ← Loss_Branch(o2m, Ω) + Loss_Branch(o2o, i*)    # Eq. (9): BCE + CIoU + NWD + DFL
+                 Update parameter θ via SGD + EMA
+End For
+Inferensi : Buang Head_OneToMany; Prediksi langsung dari Head_OneToOne({P2..P5}) tanpa NMS.
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- F. DATASET                                                            -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>f. DATASET DAN STRATEGI PRA-PEMROSESAN</span>
+    <span class="sec-tag">BAGIAN F</span>
+  </div>
+
+  <p>
+    Untuk mengevaluasi performa deteksi objek kecil UAV secara menyeluruh—mencakup kepadatan objek perkotaan, sudut pandang kamera lalu lintas, hingga ketahanan terhadap gangguan kabut atmosferik—penelitian ini menggunakan <strong>tiga dataset benchmark publik standar</strong> dengan pemisahan peran sebagai dataset utama dan dataset uji generalisasi lintas-domain.
+  </p>
+
+  <div class="callout">
+    <div class="callout-title">Analisis Karakteristik Skala &amp; Tantangan Anotasi pada Dataset Utama</div>
+    <p style="margin-bottom:0;">
+      Dataset utama <strong>VisDrone-DET2019</strong> merepresentasikan skenario dunia nyata yang sangat menantang karena perbedaan distribusi kelas dan skala yang tajam: kelas <em>car</em> dan <em>pedestrian</em> mendominasi jumlah instans, sedangkan kelas <em>awning-tricycle</em> dan <em>bus</em> memiliki sampel jauh lebih sedikit (<em>long-tail imbalance</em>). Lebih krusial lagi, lebih dari seperempat total kotak anotasi berukuran di bawah 16×16 piksel sehingga sangat rentan hilang pada tahap <em>downsampling</em> awal tulang punggung maupun luput dari pusat <em>anchor</em> P3–P5 (Gambar 4a).
+    </p>
+  </div>
+
+  <div class="figure-box">
+    <img src="assets/fig4_visdrone_scale_and_nwd.png" alt="Distribusi Skala VisDrone-DET2019 dan Kurva Sensitivitas IoU vs NWD" />
+    <div class="figure-caption">
+      <strong>Gambar 4.</strong> (a) Distribusi ukuran anotasi pada split latih VisDrone-DET2019 (343.204 kotak, diolah dari statistik empiris Nayeem et al., 2026) yang memperlihatkan dominasi 60,5% objek &lt;32×32 px dan penurunan rasio <em>missed anchor</em> dari 16,6% ke 3,4% saat menyertakan level P2. (b) Simulasi matematis sensitivitas metrik kemiripan pada kotak 10×10 px: IoU jatuh ke 0 pada pergeseran pusat &ge;10 px (hilangnya gradien), sedangkan NWD (<i>C</i> = 12,8) mempertahankan kurva gradien yang halus.
+    </div>
+  </div>
+
+  <div class="table-caption">Tabel 5. Spesifikasi Lengkap Dataset Utama dan Dataset Uji Generalisasi Lintas-Domain</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:18%;">Dataset</th>
+        <th style="width:18%;">Peran Evaluasi</th>
+        <th style="width:24%;">Komposisi &amp; Pembagian Split</th>
+        <th style="width:22%;">Jumlah &amp; Daftar Kelas</th>
+        <th style="width:18%;">Karakteristik Tantangan</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="highlight-row">
+        <td><strong>VisDrone-DET2019</strong><br/>(Du et al., ICCVW 2019)</td>
+        <td><strong>Dataset Utama</strong><br/>(Pelatihan, Ablasi, Uji SOTA, TIDE)</td>
+        <td>10.209 citra statis total:<br/>• <code>train</code>: 6.471 citra (343.204 box)<br/>• <code>val</code>: 548 citra<br/>• <code>test-dev</code>: 1.610 citra<br/>• <code>test-challenge</code>: 1.580</td>
+        <td><strong>10 Kelas:</strong><br/><em>pedestrian, people, bicycle, car, van, truck, tricycle, awning-tricycle, bus, motor</em></td>
+        <td>60,5% objek &lt;32<sup>2</sup> px; 26,0% &lt;16<sup>2</sup> px; ketidakseimbangan kelas ekstrem; oklusi padat; ketinggian &amp; sudut bervariasi.</td>
+      </tr>
+      <tr>
+        <td><strong>UAVDT</strong><br/>(Du et al., ECCV 2018)</td>
+        <td><strong>Generalisasi Lintas-Domain</strong><br/>(Lalu lintas udara &amp; malam hari)</td>
+        <td>~40.735 frame uji standar dari 50 video sekuens lalu lintas perkotaan (protokol evaluasi deteksi standar)</td>
+        <td><strong>3 Kelas Kendaraan:</strong><br/><em>car, truck, bus</em></td>
+        <td>Sudut miring/vertikal di persimpangan, variasi siang-malam, kabut ringan, dan objek kendaraan padat skala kecil.</td>
+      </tr>
+      <tr>
+        <td><strong>HazyDet / RDDTS</strong><br/>(Feng et al., 2024)</td>
+        <td><strong>Uji Degradasi Visual &amp; Kabut</strong></td>
+        <td>Split uji sintetis berkabus (HazyDet <em>test-set</em>) &amp; skenario kabut nyata (RDDTS)</td>
+        <td><strong>3 Kelas Kendaraan Udara:</strong><br/><em>car, truck, bus</em></td>
+        <td>Kontras rendah akibat hamburan kabut atmosferik (<em>haze</em>), kedalaman bervariasi, dan derau sensor.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Strategi Pra-Pemrosesan dan Augmentasi Data</h3>
+  <ul>
+    <li>
+      <strong>Penanganan <em>Ignored Regions</em> &amp; Normalisasi Anotasi:</strong> Pada VisDrone-DET2019, kotak dengan kategori <code>0 (ignored regions)</code> dan <code>11 (others)</code> beserta pikselnya dimasking netral atau dikecualikan secara konsisten dari target <em>ground-truth</em> (sesuai protokol resmi Du et al., 2019 dan Nayeem et al., 2026) agar detektor tidak dihukum oleh area ambigu saat penghitungan kerugian klasifikasi maupun evaluasi mAP.
+    </li>
+    <li>
+      <strong>Multi-Resolution Letterbox Scaling:</strong> Citra disekalakan secara proporsional dengan bantalan <em>letterbox</em> (nilai abu-abu 114) ke resolusi <strong>640×640</strong> (standar efisiensi), serta <strong>896×896</strong> dan <strong>1280×1280</strong> untuk pengujian kurva kesetaraan komputasi tanpa mendistorsi rasio aspek objek kecil.
+    </li>
+    <li>
+      <strong>Augmentasi Terarah Objek Kecil:</strong> Selama fase pelatihan utama, diterapkan <em>Mosaic-4</em> (probabilitas 1,0), <em>Random Horizontal Flip</em> (0,5), pergeseran warna HSV ringan (H: 0,015; S: 0,7; V: 0,4), serta <em>Small-Object Copy-Paste</em> khusus pada kelas minoritas seperti <em>awning-tricycle</em> dan <em>bicycle</em> untuk mengurangi ketimpangan kelas. Sesuai praktik terbaik stabilisasi konvergensi, augmentasi Mosaic <strong>dimatikan pada 10–15 epoch terakhir</strong> agar model belajar pada distribusi skala citra drone yang sesungguhnya.
+    </li>
+  </ul>
+
+  <!-- ===================================================================== -->
+  <!-- G. SKENARIO PENGUJIAN                                                 -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>g. SKENARIO PENGUJIAN DAN PROTOKOL EVALUASI</span>
+    <span class="sec-tag">BAGIAN G</span>
+  </div>
+
+  <p>
+    Rancangan skenario pengujian dalam penelitian ini disusun dengan mengadopsi disiplin metodologis yang ketat agar terhindar dari bias perbandingan lintas-paper (seperti perbedaan jumlah epoch, ukuran input, atau pemilihan <em>checkpoint</em> pada split validasi). Seluruh model—baik baseline maupun usulan—dilatih dengan resep identik, dievaluasi pada epoch terakhir pada split <strong>VisDrone test-dev</strong> (yang sama sekali tidak dipakai untuk pemilihan model), serta dilengkapi uji variansi multi-seed (<em>seed</em> 42, 123, 256) dan <strong>200 kali <em>paired image-level bootstrap resampling</em></strong> untuk menjamin validitas statistik setiap kenaikan AP.
+  </p>
+
+  <h2>g.1. Definisi Metrik Evaluasi Kuantitatif</h2>
+  <p>
+    Kinerja model diukur menggunakan tiga kelompok metrik standar:
+  </p>
+  <ul>
+    <li>
+      <strong>Metrik Akurasi Deteksi (COCO Evaluator):</strong>
+      <ul>
+        <li><strong>AP (mAP@0.5:0.95):</strong> Rata-rata nilai AP pada 10 ambang batas IoU dari 0,50 hingga 0,95 dengan selang 0,05 di seluruh kelas.</li>
+        <li><strong>AP<sub>50</sub> &amp; AP<sub>75</sub>:</strong> Nilai AP pada ambang IoU 0,50 (sensitif terhadap daya temukan/recall) dan 0,75 (sensitif terhadap ketepatan lokalisasi kotak).</li>
+        <li><strong>AP berbasis Skala (AP<sub>S</sub>, AP<sub>M</sub>, AP<sub>L</sub>):</strong> Akurasi khusus untuk objek kecil (luas &lt; 32<sup>2</sup> px), objek sedang (32<sup>2</sup>–96<sup>2</sup> px), dan objek besar (&gt; 96<sup>2</sup> px).</li>
+      </ul>
+    </li>
+    <li>
+      <strong>Metrik Efisiensi Komputasi &amp; Kecepatan:</strong> Jumlah parameter (M), biaya komputasi operasi mengambang pada graf terfusi (<strong>GFLOPs</strong>), <em>Forward Latency</em> (ms), <strong>End-to-End Latency</strong> (ms) dalam mode TensorRT FP16 <em>batch=1</em>, dan <em>throughput</em> (FPS).
+    </li>
+    <li>
+      <strong>Metrik Dekomposisi Kesalahan TIDE (Bolya et al., 2020):</strong> Memecah kontribusi penurunan AP (&Delta;AP) menjadi enam komponen galat ortogonal: galat klasifikasi (<i>E</i><sub>Cls</sub>), galat lokalisasi (<i>E</i><sub>Loc</sub>), galat ganda klasifikasi+lokalisasi (<i>E</i><sub>Both</sub>), deteksi duplikat (<i>E</i><sub>Dupe</sub>), positif palsu latar belakang (<i>E</i><sub>Bkg</sub>), dan objek terlewat (<i>E</i><sub>Miss</sub>), disertai ringkasan <i>E</i><sub>FP</sub> dan <i>E</i><sub>FN</sub>.
+    </li>
+  </ul>
+
+  <h2>g.2. Lima Skenario Pengujian Eksperimental</h2>
+
+  <div class="table-caption">Tabel 6. Matriks Lengkap Skenario Pengujian Eksperimental</div>
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th style="width:18%;">Skenario Uji</th>
+        <th style="width:24%;">Objek / Model yang Diuji</th>
+        <th style="width:28%;">Dataset &amp; Kondisi</th>
+        <th style="width:30%;">Metrik &amp; Kriteria Penilaian</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Skenario 1:<br/>Benchmark SOTA</strong></td>
+        <td>UE-YOLOv10 (N &amp; S) vs YOLOv8, YOLOv10, YOLO11, YOLOv12, RT-DETR-R18, FBRT-YOLO, RemDet, FRFDet</td>
+        <td>VisDrone-DET2019 (<code>val</code> &amp; <code>test-dev</code>) pada resolusi 640×640 px, 3 seed independen</td>
+        <td>AP<sub>50:95</sub>, AP<sub>50</sub>, AP<sub>75</sub>, AP<sub>S</sub>, Params (M), GFLOPs, FPS &amp; Latency (ms) T4 FP16</td>
+      </tr>
+      <tr>
+        <td><strong>Skenario 2:<br/>Studi Ablasi &amp; Komposabilitas</strong></td>
+        <td>A0 (YOLOv10 Base) &rarr; A1 (+IBS) &rarr; A2 (+P2 Warm-Start) &rarr; A3 (+SACF) &rarr; A4 (+Area Attn A<sup>2</sup>) &rarr; A5 (+NWD Matching &amp; Loss)</td>
+        <td>VisDrone-DET2019 (<code>test-dev</code>), uji penambahan aditif maupun uji interaksi berpasangan</td>
+        <td>Memastikan setiap modul memberi &Delta;AP positif dan <strong>bebas penalti interaksi negatif</strong> (dibandingkan juga varian <em>Detail Injection</em> vs <em>P2-Graft</em>)</td>
+      </tr>
+      <tr>
+        <td><strong>Skenario 3:<br/>Kesetaraan Komputasi (<em>Iso-FLOPs</em>)</strong></td>
+        <td>YOLOv10 Baseline vs P2-Graft Naif vs UE-YOLOv10 (N &amp; S)</td>
+        <td>Resolusi 640×640, 896×896, dan 1280×1280 px pada VisDrone <code>test-dev</code></td>
+        <td>Kurva Pareto <strong>GFLOPs vs Test-dev AP</strong>; menguji apakah UE-YOLOv10@640 mampu mengalahkan atau menyamai baseline pada GFLOPs setara (~10–13G)</td>
+      </tr>
+      <tr>
+        <td><strong>Skenario 4:<br/>Dekomposisi Kesalahan TIDE &amp; Uji Statistik</strong></td>
+        <td>YOLOv10 Baseline vs UE-YOLOv10-N/S</td>
+        <td>VisDrone <code>test-dev</code> + analisis per-kelas (10 kelas) + 200× <em>bootstrap</em></td>
+        <td>Penurunan nilai <i>E</i><sub>Loc</sub>, <i>E</i><sub>Bkg</sub>, <i>E</i><sub>Dupe</sub>, dan <i>E</i><sub>Miss</sub> pada TIDE; selang kepercayaan 95% CI &gt; 0 atas selisih AP berpasangan</td>
+      </tr>
+      <tr>
+        <td><strong>Skenario 5:<br/>Generalisasi Lintas-Domain &amp; Visualisasi</strong></td>
+        <td>UE-YOLOv10-N/S vs YOLOv10 &amp; FRFDet</td>
+        <td>UAVDT (lalu lintas &amp; malam) dan HazyDet/RDDTS (kabut sintetis &amp; nyata), uji <em>zero-shot</em> &amp; <em>fine-tuned</em></td>
+        <td>Ketahanan AP/AP<sub>50</sub> di domain baru, FPS <em>real-time</em> TensorRT/ONNX, serta inspeksi kualitatif peta fitur (<em>attention heatmap</em>)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Referensi Baseline Kuantitatif Awal dari Literatur</h3>
+  <p>
+    Sebagai tolok ukur objektif pada Skenario 1 dan Skenario 3, nilai baseline terverifikasi yang tercatat pada VisDrone-DET2019 adalah: <strong>YOLOv10-N</strong> standar memperoleh <strong>14,09% AP</strong> pada <em>test-dev</em> dengan 6,6 GFLOPs (Nayeem et al., 2026) dan 19,3% AP / 33,1% AP<sub>50</sub> pada protokol evaluasi validasi 300 epoch dengan 2,3M parameter (Si et al., 2026); <strong>YOLOv10-S</strong> memperoleh <strong>17,46% AP</strong> pada <em>test-dev</em> (90 epoch) dan 23,8% AP / 39,3% AP<sub>50</sub> pada validasi; sementara <strong>FRFDet-T</strong> dan <strong>FRFDet-S</strong> mencatat 22,2% AP (4,6 GFLOPs) dan 26,1% AP (15,7 GFLOPs) pada protokol 300 epoch. Seluruh perbandingan pada penelitian ini akan menyelaraskan jumlah epoch dan resolusi agar evaluasi berlangsung adil (<em>apples-to-apples</em>).
+  </p>
+
+  <!-- ===================================================================== -->
+  <!-- H. DAFTAR PUSTAKA                                                     -->
+  <!-- ===================================================================== -->
+  <div class="section-banner">
+    <span>h. DAFTAR PUSTAKA</span>
+    <span class="sec-tag">BAGIAN H</span>
+  </div>
+
+  <p style="font-size:9.5pt; color:#475569; margin-bottom:10px;">
+    Seluruh pustaka disusun berdasarkan makalah rujukan utama Tugas 2 [1] serta literatur ilmiah pendukung terverifikasi bidang visi komputer dan deteksi objek UAV (2014–2026):
+  </p>
+
+  <ol class="bib-list">
+    <li><strong>[1] [Rujukan Utama Tugas 2]</strong> Wang, A., Chen, H., Liu, L., Chen, K., Lin, Z., Han, J., &amp; Ding, G. (2024). YOLOv10: Real-Time End-to-End Object Detection. <em>Advances in Neural Information Processing Systems (NeurIPS 2024)</em>, Vol. 37, pp. 107984–108011. (arXiv:2405.14458v2).</li>
+    <li><strong>[2]</strong> Nayeem, Q., Taranum, F., Uddin, M. M., Rizwan, S., &amp; Areej, S. (2026). When Does a Stride-4 Prediction Level Help a Pretrained YOLOv10 on Drone Images? (LAF-YOLOv10 &amp; P2-Graft Study). <em>arXiv preprint</em> arXiv:2609.14560v2.</li>
+    <li><strong>[3]</strong> Si, Y., Xu, H., Zhu, X., Liu, Y., Dong, Y., Zhang, W., &amp; Li, H. (2026). FRFDet: Efficient UAV Small Object Detection with Symmetric Sampling and Scalable Fusion. <em>arXiv preprint</em> arXiv:2607.04125v1.</li>
+    <li><strong>[4]</strong> Tian, Y., Ye, Q., &amp; Doermann, D. (2025). YOLOv12: Attention-Centric Real-Time Object Detectors. <em>arXiv preprint</em> arXiv:2502.12524v1.</li>
+    <li><strong>[5]</strong> Sapkota, R., &amp; Karkee, M. (2026). Optimizing YOLO27, YOLO26, YOLO11, and YOLOv8 for Fine-Grained Small-Object Detection and Segmentation in Complex Orchard Environments. <em>arXiv preprint</em> arXiv:2608.23636v2.</li>
+    <li><strong>[6]</strong> Xiao, Y., Xu, T., Xin, Y., &amp; Li, J. (2025). FBRT-YOLO: Faster and Better for Real-Time Aerial Image Detection. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, Vol. 39, pp. 8673–8681.</li>
+    <li><strong>[7]</strong> Li, C., Zhao, R., Wang, Z., Xu, H., &amp; Zhu, X. (2025). RemDet: Rethinking Efficient Model Design for UAV Object Detection. <em>Proceedings of the AAAI Conference on Artificial Intelligence</em>, Vol. 39, No. 5, pp. 4643–4651.</li>
+    <li><strong>[8]</strong> Zhao, Y., Lv, W., Xu, S., Wei, J., Wang, G., Dang, Q., Liu, Y., &amp; Chen, J. (2024). DETRs Beat YOLOs on Real-Time Object Detection (RT-DETR). <em>Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)</em>, pp. 16965–16974.</li>
+    <li><strong>[9]</strong> Wang, C.-Y., Yeh, I.-H., &amp; Liao, H.-Y. M. (2024). YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information. <em>European Conference on Computer Vision (ECCV)</em>, pp. 1–21.</li>
+    <li><strong>[10]</strong> Feng, C., Chen, Z., Kou, R., Gao, G., Wang, C., Li, X., Shu, X., Dai, Y., Fu, Q., &amp; Yang, J. (2024). HazyDet: Open-Source Benchmark for Drone-View Object Detection with Depth-Cues in Hazy Scenes. <em>arXiv preprint</em> arXiv:2409.19833.</li>
+    <li><strong>[11]</strong> Liu, K., Fu, Z., Jin, S., Chen, Z., Zhou, F., Jiang, R., Chen, Y., &amp; Ye, J. (2024). ESOD: Efficient Small Object Detection on High-Resolution Images. <em>IEEE Transactions on Image Processing</em>.</li>
+    <li><strong>[12]</strong> Chen, L., Liu, C., Li, W., Xu, Q., &amp; Deng, H. (2024). DTSSNet: Dynamic Training Sample Selection Network for UAV Object Detection. <em>IEEE Transactions on Geoscience and Remote Sensing</em>.</li>
+    <li><strong>[13]</strong> Liu, C., Gao, G., Huang, Z., Hu, Z., Liu, Q., &amp; Wang, Y. (2024). YOLC: You Only Look Clusters for Tiny Object Detection in Aerial Images. <em>IEEE Transactions on Intelligent Transportation Systems</em>.</li>
+    <li><strong>[14]</strong> Du, B., Huang, Y., Chen, J., &amp; Huang, D. (2023). Adaptive Sparse Convolutional Networks with Global Context Enhancement for Faster Object Detection on Drone Images (CEASC). <em>Proceedings of the IEEE/CVF CVPR</em>, pp. 13435–13444.</li>
+    <li><strong>[15]</strong> Xu, C., Wang, J., Yang, W., Yu, H., Yu, L., &amp; Xia, G.-S. (2022). RFLA: Gaussian Receptive Field Based Label Assignment for Tiny Object Detection. <em>European Conference on Computer Vision (ECCV)</em>, pp. 526–543.</li>
+    <li><strong>[16]</strong> Wang, J., Xu, C., Yang, W., &amp; Yu, L. (2021). A Normalized Gaussian Wasserstein Distance for Tiny Object Detection. <em>arXiv preprint</em> arXiv:2110.13389.</li>
+    <li><strong>[17]</strong> Feng, C., Zhong, Y., Gao, Y., Scott, M. R., &amp; Huang, W. (2021). TOOD: Task-Aligned One-Stage Object Detection. <em>Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV)</em>, pp. 3490–3499.</li>
+    <li><strong>[18]</strong> Hou, Q., Zhou, D., &amp; Feng, J. (2021). Coordinate Attention for Efficient Mobile Network Design. <em>Proceedings of the IEEE/CVF CVPR</em>, pp. 13713–13722.</li>
+    <li><strong>[19]</strong> Bolya, D., Foley, S., Hays, J., &amp; Hoffman, J. (2020). TIDE: A General Toolbox for Identifying Object Detection Errors. <em>European Conference on Computer Vision (ECCV)</em>, pp. 558–573.</li>
+    <li><strong>[20]</strong> Li, X., Wang, W., Wu, L., Chen, S., Hu, X., Li, J., Tang, J., &amp; Yang, J. (2020). Generalized Focal Loss: Learning Qualified and Distributed Bounding Boxes for Dense Object Detection. <em>Advances in Neural Information Processing Systems (NeurIPS)</em>, Vol. 33, pp. 21002–21012.</li>
+    <li><strong>[21]</strong> Du, D., Zhu, P., Wen, L., Bian, X., Lin, H., Hu, Q., et al. (2019). VisDrone-DET2019: The Vision Meets Drone Object Detection in Image Challenge Results. <em>Proceedings of the IEEE/CVF ICCV Workshops</em>, pp. 213–226.</li>
+    <li><strong>[22]</strong> Du, D., Qi, Y., Yu, H., Yang, Y., Duan, K., Li, G., Zhang, W., Huang, Q., &amp; Tian, Q. (2018). The Unmanned Aerial Vehicle Benchmark: Object Detection and Tracking (UAVDT). <em>European Conference on Computer Vision (ECCV)</em>, pp. 370–386.</li>
+    <li><strong>[23]</strong> Lin, T.-Y., Maire, M., Belongie, S., Hays, J., Perona, P., Ramanan, D., Doll&aacute;r, P., &amp; Zitnick, C. L. (2014). Microsoft COCO: Common Objects in Context. <em>European Conference on Computer Vision (ECCV)</em>, pp. 740–755.</li>
+  </ol>
+
+  <div class="callout" style="margin-top:16px;">
+    <div class="callout-title">Komitmen Reproduksibilitas &amp; Penutup Usulan Penelitian</div>
+    <p style="margin-bottom:0;">
+      Seluruh kode konfigurasi arsitektur <strong>UE-YOLOv10</strong>, skrip kurasi dataset VisDrone-DET2019/UAVDT/HazyDet, catatan pelatihan <em>multi-seed</em>, serta modul evaluasi TIDE dan TensorRT FP16 akan didokumentasikan secara terbuka untuk mendukung reproduksibilitas penuh riset visi komputer pada Program Studi Informatika, Fakultas Ilmu Komputer, UPN "Veteran" Jawa Timur.
+    </p>
+  </div>
+
+</body>
+</html>
